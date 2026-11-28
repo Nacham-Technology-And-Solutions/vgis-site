@@ -1,5 +1,6 @@
 /**
- * Staff ID cards that can be verified at /verify/<ID> (the QR code on each card opens that page).
+ * Staff ID cards that can be verified at /v/<code> (the QR code on each card opens that page).
+ * The code is random so card links can't be guessed from ID numbers; never reuse a code.
  *
  * ID format: VGIS-YY-NNN, where YY is the year the card was first issued and NNN is the staff
  * number in order of issue. Cards are valid for two years (owner, 28 Nov 2026).
@@ -8,6 +9,8 @@
  */
 export type StaffCard = {
   id: string;
+  /** Random, unguessable code in the card's QR link: 3dvgis.com/v/<code>. */
+  code: string;
   name: string;
   role: string;
   /** ISO date the card was issued. */
@@ -18,9 +21,9 @@ export type StaffCard = {
 };
 
 export const staffCards: StaffCard[] = [
-  { id: "VGIS-26-001", name: "Precious Ebubechukwu Chikezie", role: "CEO / Lead Visualisation Specialist", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
-  { id: "VGIS-26-002", name: "Glory Uchechukwu Ngene", role: "Secretary / Live Imagery Specialist", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
-  { id: "VGIS-26-003", name: "Ejiro Fortune Abohwo", role: "Engineer", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
+  { id: "VGIS-26-001", code: "3kgwhe3sgd", name: "Precious Ebubechukwu Chikezie", role: "CEO / Lead Visualisation Specialist", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
+  { id: "VGIS-26-002", code: "9crz6un7k9", name: "Glory Uchechukwu Ngene", role: "Secretary / Live Imagery Specialist", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
+  { id: "VGIS-26-003", code: "y4r746rnp8", name: "Ejiro Fortune Abohwo", role: "Engineer", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
 ];
 
-export const findStaffCard = (id: string) => staffCards.find((c) => c.id.toLowerCase() === id.trim().toLowerCase());
+export const findStaffCardByCode = (code: string) => staffCards.find((c) => c.code === code.trim().toLowerCase());
