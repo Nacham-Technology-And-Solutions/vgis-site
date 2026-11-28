@@ -25,12 +25,14 @@ export const leadership: Person[] = [
     id: "henry-ugbogu",
     name: "Henry Chijioke Ugbogu",
     role: "Creative Director, 2D",
+    photo: "/team/henry-ugbogu.jpg",
     bio: "More than 10 years in the industry, leading all branding, illustration and 2D visual marketing.",
   },
   {
     id: "glory-chikezie",
     name: "Glory Uchechukwu Chikezie",
-    role: "Secretary",
+    role: "Secretary / Live Imagery Specialist",
+    photo: "/team/glory-chikezie.jpg",
     bio: "Oversees operations and administration, with a professional background in photography and a sharp eye for visual standards.",
   },
 ];

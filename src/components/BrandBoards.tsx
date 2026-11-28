@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Zoomable } from "./Lightbox";
 import Link from "next/link";
 import { Barlow_Condensed, DM_Sans, EB_Garamond, Inter, Inter_Tight, Instrument_Serif, Montserrat, Plus_Jakarta_Sans, Poppins, Roboto_Slab, Rubik } from "next/font/google";
 import type { BrandCase, BrandFont } from "@/content/brands";
@@ -57,7 +58,9 @@ function BrandBoard({ b, linkProject }: { b: BrandCase; linkProject: boolean }) 
           <ul className="grid grid-cols-3 items-end gap-3" aria-label={`${b.name} stationery`}>
             {b.applications.map((a) => (
               <li key={a.src}>
-                <Image src={a.src} alt={a.alt} width={a.width} height={a.height} sizes="(min-width: 1024px) 200px, 33vw" className="h-auto w-full shadow-lg" />
+                <Zoomable src={a.src} alt={a.alt} width={a.width} height={a.height}>
+                  <Image src={a.src} alt={a.alt} width={a.width} height={a.height} sizes="(min-width: 1024px) 200px, 33vw" className="h-auto w-full shadow-lg" />
+                </Zoomable>
               </li>
             ))}
           </ul>
@@ -116,7 +119,9 @@ function BrandBoard({ b, linkProject }: { b: BrandCase; linkProject: boolean }) 
       <div className={`mt-4 grid gap-4 ${b.mockups.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-4xl"}`}>
         {b.mockups.map((m) => (
           <figure key={m.src} className="bg-panel">
-            <Image src={m.src} alt={m.alt} width={m.width} height={m.height} sizes={b.mockups!.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1200px) 1136px, 100vw"} className="h-auto w-full" />
+            <Zoomable src={m.src} alt={m.alt} width={m.width} height={m.height}>
+              <Image src={m.src} alt={m.alt} width={m.width} height={m.height} sizes={b.mockups!.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1200px) 1136px, 100vw"} className="h-auto w-full" />
+            </Zoomable>
           </figure>
         ))}
       </div>
