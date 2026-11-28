@@ -63,7 +63,15 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
           </dl>
           </div>
         )}
-        <p className="mt-10 text-muted">
+        <div className="mt-10 border-l-4 border-orange bg-panel p-5">
+          <p className="font-semibold">Check the web address before you trust this page.</p>
+          <p className="mt-1 text-muted">
+            A genuine VGIS staff card only ever opens a page on <strong className="text-ink">3dvgis.com</strong>, with an address that
+            starts <strong className="text-ink">https://3dvgis.com/v/</strong>. If the QR code opened any other website, or the photo
+            here does not match the person holding the card, the card is counterfeit. Do not accept it.
+          </p>
+        </div>
+        <p className="mt-8 text-muted">
           To report a lost card or a suspected fake, email{" "}
           <a className="link-underline" href={`mailto:${company.emails.primary}`}>{company.emails.primary}</a> or call us. You can also reach us through the{" "}
           <Link className="link-underline" href="/contact">contact page</Link>.
