@@ -6,6 +6,7 @@ import { caseStudies } from "@/content/case-studies";
 import { getProject, type Project } from "@/content/projects";
 import { getService, serviceHref } from "@/content/services";
 import { CtaBand, PageHero, ProjectVisual, SectionHead } from "./blocks";
+import { Zoomable } from "./Lightbox";
 
 type Img = Project["images"][number];
 
@@ -19,7 +20,9 @@ function pick(p: Project, file: string): Img {
 function Shot({ img, sizes, priority }: { img: Img; sizes: string; priority?: boolean }) {
   return (
     <figure className="bg-ink">
-      <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={sizes} priority={priority} className="h-auto w-full" />
+      <Zoomable src={img.src} alt={img.alt} width={img.width} height={img.height}>
+        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={sizes} priority={priority} className="h-auto w-full" />
+      </Zoomable>
     </figure>
   );
 }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ZoomButton } from "./Lightbox";
 import { AI_LABEL, categories, type PortfolioCategory, type PortfolioItem } from "@/content/portfolio";
 
 /** "Sample" marker shown on every placeholder, so samples are never mistaken for client work. */
@@ -113,6 +114,9 @@ export function PortfolioTile({ item, sizes = "(min-width: 1024px) 33vw, (min-wi
               </button>
             )}
             {item.href && !v && <Link href={item.href} className="absolute inset-0" aria-label={`View ${item.title}`} />}
+            {!v && !item.ground && (
+              <ZoomButton {...item.image} className="absolute right-3 top-3 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100" />
+            )}
             {item.placeholder && <SampleBadge className="absolute left-3 top-3" />}
             {v && !playable && (
               <span className="absolute bottom-3 right-3 bg-paper/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">Video placeholder</span>

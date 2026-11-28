@@ -10,6 +10,7 @@ import { CaseStudyView } from "@/components/CaseStudy";
 import { getCaseStudy } from "@/content/case-studies";
 import { brandForProject } from "@/content/brands";
 import { BrandBoards } from "@/components/BrandBoards";
+import { Zoomable } from "@/components/Lightbox";
 import { graph, projectSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -80,7 +81,9 @@ export default async function ProjectPage({ params }: Props) {
               <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {files.map((img) => (
                   <figure key={img.src} className="flex aspect-[4/3] items-center justify-center border border-line bg-panel p-8">
-                    <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="max-h-full w-auto object-contain" />
+                    <Zoomable src={img.src} alt={img.alt} width={img.width} height={img.height} className="flex h-full items-center justify-center">
+                      <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="max-h-full w-auto object-contain" />
+                    </Zoomable>
                   </figure>
                 ))}
               </div>
@@ -121,13 +124,17 @@ export default async function ProjectPage({ params }: Props) {
             <>
               {/* Lead image, native aspect ratio (logos and posters are never cropped) */}
               <figure className={p.discipline === "2d" ? "bg-panel" : "bg-ink"}>
-                <Image src={p.images[0].src} alt={p.images[0].alt} width={p.images[0].width} height={p.images[0].height} priority sizes="(min-width: 1024px) 66vw, 100vw" className="h-auto w-full" />
+                <Zoomable src={p.images[0].src} alt={p.images[0].alt} width={p.images[0].width} height={p.images[0].height}>
+                  <Image src={p.images[0].src} alt={p.images[0].alt} width={p.images[0].width} height={p.images[0].height} priority sizes="(min-width: 1024px) 66vw, 100vw" className="h-auto w-full" />
+                </Zoomable>
               </figure>
               {p.images.length > 1 && (
                 <div className="mt-6 grid gap-6 sm:grid-cols-2">
                   {p.images.slice(1).map((img) => (
                     <figure key={img.src} className={p.discipline === "2d" ? "bg-panel" : "bg-ink"}>
-                      <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full" />
+                      <Zoomable src={img.src} alt={img.alt} width={img.width} height={img.height}>
+                        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full" />
+                      </Zoomable>
                     </figure>
                   ))}
                 </div>
