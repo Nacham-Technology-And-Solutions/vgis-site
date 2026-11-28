@@ -19,7 +19,7 @@ export type StaffCard = {
 
 export const staffCards: StaffCard[] = [
   { id: "VGIS-26-001", name: "Precious Ebubechukwu Chikezie", role: "Director / CEO", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
-  { id: "VGIS-26-002", name: "Glory Uchechukwu Ngene", role: "Secretary", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
+  { id: "VGIS-26-002", name: "Glory Uchechukwu Ngene", role: "Secretary / Live Imagery Specialist", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
   { id: "VGIS-26-003", name: "Ejiro Fortune Abohwo", role: "Engineer", issued: "2026-11-28", validTo: "2028-11-30", status: "active" },
 ];
 

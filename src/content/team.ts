@@ -30,7 +30,8 @@ export const leadership: Person[] = [
   {
     id: "glory-chikezie",
     name: "Glory Uchechukwu Chikezie",
-    role: "Secretary",
+    role: "Secretary / Live Imagery Specialist",
+    photo: "/team/glory-chikezie.jpg",
     bio: "Oversees operations and administration, with a professional background in photography and a sharp eye for visual standards.",
   },
 ];
