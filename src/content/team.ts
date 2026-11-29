@@ -19,6 +19,7 @@ export const leadership: Person[] = [
     id: "joshua-nwambe",
     name: "Joshua John Nwambe",
     role: "3D Artist & Creative Director",
+    photo: "/team/joshua-nwambe.jpg",
     bio: "More than a decade of experience turning blueprints and designs into photorealistic, immersive 3D environments.",
   },
   {
