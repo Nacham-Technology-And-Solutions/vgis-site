@@ -93,7 +93,7 @@ export default function AboutPage() {
             <div className="py-4"><dt className="eyebrow">CAC registration</dt><dd className="mt-1 text-base">RC {company.rcNumber}</dd></div>
             <div className="py-4"><dt className="eyebrow">Trademark</dt><dd className="mt-1 text-base">{company.trademark.mark}®, classes {company.trademark.classes.join(", ")}</dd></div>
             <div className="py-4"><dt className="eyebrow">Hubs</dt><dd className="mt-1 text-base">{company.hubs.join(" · ")}</dd></div>
-            <div className="py-4"><dt className="eyebrow">Clients in</dt><dd className="mt-1 text-base">{company.areaServed.join(" · ")}</dd></div>
+            <div className="py-4"><dt className="eyebrow">Clients in</dt><dd className="mt-1 text-base">{company.clientsIn.join(" · ")}</dd></div>
           </dl>
         </div>
       </section>
