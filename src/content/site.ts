@@ -52,6 +52,8 @@ export const company = {
   ],
   hubs: ["Abuja", "Lagos", "Bida"],
   areaServed: ["Nigeria", "Canada", "United States", "Saint Lucia"],
+  /** "Clients in" line on About. "The Globe" is display only; areaServed (countries) feeds the schema markup. */
+  clientsIn: ["Nigeria", "Canada", "United States", "Saint Lucia", "The Globe"],
   audiences: [
     "Real estate developers",
     "Civil engineers",
