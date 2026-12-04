@@ -10,6 +10,7 @@ Branch `claude/seo-round-2`.
 - **Testimonials:** a server-rendered "What clients say" section (home) and a client quote on project pages, both fed by `testimonials.ts`. Both are empty and hidden until Precious sends real quotes (#353/#355).
 - **Case-study template:** all 28 published project pages, and Down Town Castries when it is unhidden, now follow one template: brief, approach, deliverables, result, client quote, then next. Each has its own share card.
 - **Films:** a poster and a "Published <date>" line; the player loads on play. The Cedarwood walkthroughs are dated 17 Jan 2020 (published on Behance, per the owner).
+- **Deployed** to production after the owner said yes (fast-forward of `claude/relaxed-ptolemy-xxos0x` to 7501888). Live checks: JSON-LD parses on every page checked, 11 Service nodes, VideoObjects, 28 unique share cards, all descriptions 160 characters or fewer, one H1 each. A scan of all 55 live pages found no testimonials. HQ notes were sent as #367 (Geburah) and #368 (Ebere). Open question for the owner: Cedarwood is listed as 2022, but its walkthrough videos are dated January 2020.
 
 ## 4 Dec 2026: 3dvgis.com audit fixes, Round 1 (MSI-Claude)
 
