@@ -104,6 +104,7 @@ export default function HomePage() {
           <div className="bg-paper p-5"><dt className="eyebrow">Registration</dt><dd className="mt-1 text-base font-medium">RC {company.rcNumber}</dd></div>
           <div className="bg-paper p-5"><dt className="eyebrow">Offices</dt><dd className="mt-1 text-base font-medium">Abuja and Bida</dd></div>
           <div className="bg-paper p-5"><dt className="eyebrow">Clients</dt><dd className="mt-1 text-base font-medium">{company.serving}</dd></div>
+          <div className="bg-paper p-5 sm:col-span-2 lg:col-span-4"><dt className="eyebrow">Experience</dt><dd className="mt-1 text-base font-medium">{company.experience}</dd></div>
         </dl>
       </section>
 

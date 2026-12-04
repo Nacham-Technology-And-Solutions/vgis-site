@@ -53,6 +53,11 @@ export const company = {
   ],
   /** Offices are Abuja and Bida only. There is no Lagos address or phone: Lagos is served, not an office. */
   serving: "Serving Lagos, across Nigeria and worldwide",
+  /**
+   * Owner-confirmed (Precious, 4 Dec 2026 12:50 WAT, Agent OS #355): more than 14 years and more than 100 engagements.
+   * Use exactly this. Never "190" or "fourteen years and one hundred and ninety engagements".
+   */
+  experience: "14+ years of experience · 100+ projects delivered",
   areaServed: ["Nigeria", "Canada", "United States", "Saint Lucia"],
   /** "Clients in" line on About. "The Globe" is display only; areaServed (countries) feeds the schema markup. */
   clientsIn: ["Nigeria", "Canada", "United States", "Saint Lucia", "The Globe"],

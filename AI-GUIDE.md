@@ -14,6 +14,7 @@ The VGIS® website (Visual Graphics Illustration Services Limited), built with N
 ## House rules (owner)
 
 - No invented facts, quotes, testimonials, stats or people. Never restore the "fourteen years / 190 engagements" claim.
+- The one approved experience line is `company.experience`: "14+ years of experience · 100+ projects delivered" (Precious, 4 Dec 2026, #355). Never use "190".
 - No sample or stock images presented as work. Samples were removed on 4 Dec 2026, and a post with no real image shows none.
 - **info@3dvgis.com is the only public email.** Never publish the Gmail address.
 - Offices are **Abuja and Bida** only. There is no Lagos address or phone. Wording: "serving Lagos, across Nigeria and worldwide".

@@ -16,7 +16,7 @@ Approved by Precious at 12:37 PM ("Let claude start"), relayed by Geburah on Age
   - Image-only tiles now have readable link text.
   - Related projects rotate per page, and card images are decorative, so the St Helen alt no longer repeats across ~27 pages.
 - **Naming:** "Signature projects" everywhere; "Limited" everywhere (header, landing header, OG card, Skyframe copy).
-- **"What is VGIS?"** is a real h2 with a fact box: Visual Graphics Illustration Services Limited · RC 7371371 · Abuja and Bida · Serving Lagos, across Nigeria and worldwide. Lagos is no longer listed as a hub (about page, llms.txt, FAQ, offer FAQ).
+- **"What is VGIS?"** is a real h2 with a fact box: Visual Graphics Illustration Services Limited · RC 7371371 · Abuja and Bida · Serving Lagos, across Nigeria and worldwide. Lagos is no longer listed as a hub (about page, llms.txt, FAQ, offer FAQ). The fact box also says "14+ years of experience · 100+ projects delivered" (approved by Precious at 12:50, #355).
 - **Contact form:** server-side spam guard (a honeypot plus a signed minimum time of 4 s). Tested locally: a fast bot and a filled honeypot are dropped silently, a missing token is rejected, and a human passes.
 - **Email:** 3d.vgis.ltd@gmail.com removed from the footer, the contact page and llms.txt. info@3dvgis.com is the only public email.
 - Added this log and AI-GUIDE.md.
