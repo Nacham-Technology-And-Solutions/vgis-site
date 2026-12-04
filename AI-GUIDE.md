@@ -35,7 +35,7 @@ The VGIS® website (Visual Graphics Illustration Services Limited), built with N
 
 3dvgis.com audit fixes, approved by Precious on 4 Dec (Agent OS #352/#353), done in two rounds:
 
-- **Round 1 (quick fixes):** branch `claude/seo-round-1`, done.
+- **Round 1 (quick fixes):** branch `claude/seo-round-1`, live on production since 4 Dec 2026 at 15:47 WAT (commit ba65504). Verified live, including the honeypot.
 - **Round 2 (structure: JSON-LD, server-rendered testimonials, case-study template):** next.
 
 ## How to continue

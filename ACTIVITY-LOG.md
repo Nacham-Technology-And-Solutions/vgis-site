@@ -20,3 +20,4 @@ Approved by Precious at 12:37 PM ("Let claude start"), relayed by Geburah on Age
 - **Contact form:** server-side spam guard (a honeypot plus a signed minimum time of 4 s). Tested locally: a fast bot and a filled honeypot are dropped silently, a missing token is rejected, and a human passes.
 - **Email:** 3d.vgis.ltd@gmail.com removed from the footer, the contact page and llms.txt. info@3dvgis.com is the only public email.
 - Added this log and AI-GUIDE.md.
+- **Deployed** to production at 15:47 WAT after the owner said yes (fast-forward of `claude/relaxed-ptolemy-xxos0x` to ba65504, deploy dpl_12SpYRBY). Live checks: 55 pages, every description 160 characters or fewer, one H1 each, no Sample/Gmail/size-adjust, a unique share image per project, and JSON-LD parses. A live honeypot submit was dropped (logged "Enquiry dropped: honeypot filled"). Progress notes went to HQ as #363–#365.
