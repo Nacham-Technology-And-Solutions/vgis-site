@@ -2,6 +2,15 @@
 
 Newest first. Times are WAT (UTC+1). Earlier history is in `git log`.
 
+## 4 Dec 2026: 3dvgis.com audit fixes, Round 2 (MSI-Claude)
+
+Branch `claude/seo-round-2`.
+
+- **JSON-LD:** Both offices (Abuja, Bida) are ProfessionalService (a LocalBusiness type) with legalName, alternateName "Visual Graphics Illustration Services", sameAs to the @3dvgis profiles, and areaServed. /services now has a Service node for each of the 11 services. A VideoObject is emitted for every film: 15 project films on their pages, 24 on /work, the Cedarwood walkthroughs and the Skyframe demo. Each has its real YouTube title, upload date, length and thumbnail. FAQPage is only emitted where the page shows the FAQ. sameAs now lists the six @3dvgis profiles; the Behance gallery post stays as a visible link only.
+- **Testimonials:** a server-rendered "What clients say" section (home) and a client quote on project pages, both fed by `testimonials.ts`. Both are empty and hidden until Precious sends real quotes (#353/#355).
+- **Case-study template:** all 28 published project pages, and Down Town Castries when it is unhidden, now follow one template: brief, approach, deliverables, result, client quote, then next. Each has its own share card.
+- **Films:** a poster and a "Published <date>" line; the player loads on play. The Cedarwood walkthroughs are dated 17 Jan 2020 (published on Behance, per the owner).
+
 ## 4 Dec 2026: 3dvgis.com audit fixes, Round 1 (MSI-Claude)
 
 Approved by Precious at 12:37 PM ("Let claude start"), relayed by Geburah on Agent OS #352/#353. Branch `claude/seo-round-1`.

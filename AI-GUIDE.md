@@ -29,6 +29,10 @@ The VGIS® website (Visual Graphics Illustration Services Limited), built with N
 - `projects.ts` fails the build if two project pages would share a lead (share) image.
 - Project cards use `alt=""` on their image, because the link already names the project. The full alt text stays on the project's own page.
 - **Contact form spam guard** (`src/lib/form-token.ts`, `src/lib/contact-action.ts`): a honeypot field plus a server-signed load time. A form submitted in under 4 s, or with the honeypot filled, gets a fake "ok" and nothing is sent. A missing or forged token gets an error. The secret is `CONTACT_FORM_SECRET`, falling back to `RESEND_API_KEY`.
+- **Testimonials** (`src/content/testimonials.ts`): real, approved quotes only, word for word, each with its source. The home "What clients say" section and the project-page client quote render nothing while the list is empty. No Review markup.
+- **Films** (`src/content/films.ts`): every embedded YouTube film needs its record (real title, upload date, length from YouTube). The build fails without one. Self-hosted videos in `projects.ts` need a poster, an `uploadDate` and a `duration`.
+- **Project pages** all use one template (`src/components/CaseStudy.tsx`): brief, approach, deliverables, result, client quote (only if real), then next. Written case studies (`case-studies.ts`) add stages; the rest are built from the project's own data. Don't add claims the data doesn't hold.
+- **Share cards:** every project gets a 1200×630 card at `/share/work/<slug>` (its lead render, or the brand logo).
 - **Sitemap dates:** `npm run lastmod` writes `src/content/lastmod.generated.ts` from git history (each page's own content block). Run it after committing content changes, then commit the generated file.
 
 ## Status (4 Dec 2026)
@@ -36,7 +40,7 @@ The VGIS® website (Visual Graphics Illustration Services Limited), built with N
 3dvgis.com audit fixes, approved by Precious on 4 Dec (Agent OS #352/#353), done in two rounds:
 
 - **Round 1 (quick fixes):** branch `claude/seo-round-1`, live on production since 4 Dec 2026 at 15:47 WAT (commit ba65504). Verified live, including the honeypot.
-- **Round 2 (structure: JSON-LD, server-rendered testimonials, case-study template):** next.
+- **Round 2 (structure: JSON-LD, server-rendered testimonials, case-study template):** branch `claude/seo-round-2`, on preview and waiting for the owner's OK to deploy.
 
 ## How to continue
 
