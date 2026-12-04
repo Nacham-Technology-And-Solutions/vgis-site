@@ -11,7 +11,7 @@ Approved by Precious at 12:37 PM ("Let claude start"), relayed by Geburah on Age
 - **Removed:** the "Sample" labels, all sample/stock images, and the sample drawing → model → render slider. The slider was replaced by a real Spicy Kingdom render. The product-render insight has no image until a real one exists. The empty `next-size-adjust` meta tag is gone (`adjustFontFallback: false`).
 - **Sitemap lastmod:** real per-page edit dates from git (`npm run lastmod`) replace the single fixed date.
 - **Images:**
-  - Each project page has its own share image. Cedarwood no longer shares White Avenue's.
+  - Each project page has its own share image. Cedarwood no longer shares White Avenue's, and brand projects without images get a generated logo card (`/share/work/<slug>`).
   - 15 vague alt texts were rewritten from the images themselves.
   - Image-only tiles now have readable link text.
   - Related projects rotate per page, and card images are decorative, so the St Helen alt no longer repeats across ~27 pages.

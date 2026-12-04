@@ -45,11 +45,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
   const lead = p.images[0];
+  // Brand projects without images get a generated card: their logo on their own colour (src/app/share/work).
+  const logo = !lead ? brandForProject(p.slug)?.logo : undefined;
   return pageMetadata({
     title: `${p.name}${p.year ? ` (${p.year})` : ""}: ${getCaseStudy(p.slug) ? "case study" : p.category}`,
     description: projectDescription(p),
     path: `/work/${p.slug}`,
-    ...(lead ? { image: { url: absoluteUrl(lead.src), width: lead.width, height: lead.height, alt: lead.alt } } : {}),
+    ...(lead
+      ? { image: { url: absoluteUrl(lead.src), width: lead.width, height: lead.height, alt: lead.alt } }
+      : logo?.src.endsWith(".png")
+        ? { image: { url: absoluteUrl(`/share/work/${p.slug}`), width: 1200, height: 630, alt: `${p.name}: brand identity by VGIS®` } }
+        : {}),
   });
 }
 
