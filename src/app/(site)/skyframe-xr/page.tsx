@@ -3,11 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import { getService, serviceHref } from "@/content/services";
-import { portfolioFor } from "@/content/portfolio";
 import { insightsForService } from "@/content/insights";
 import { skyframe as x } from "@/content/skyframe";
 import { AnswerBox, Breadcrumbs, FaqList } from "@/components/blocks";
-import { SampleBadge } from "@/components/portfolio";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/WhatsApp";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, graph, serviceSchema, webPageSchema } from "@/lib/schema";
@@ -18,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
  * Frame Orange fills, Montserrat 800 display. Credited "Skyframe XR by VGIS" (owner: VGIS is the sole owner).
  * Copy comes only from src/content/skyframe.ts.
  */
-const montserrat = Montserrat({ weight: ["700", "800"], subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
+const montserrat = Montserrat({ weight: ["700", "800"], subsets: ["latin"], variable: "--font-montserrat", display: "swap", adjustFontFallback: false });
 
 const s = getService("skyframe-xr")!;
 const path = serviceHref(s);
@@ -43,7 +41,6 @@ function Wa({ label = "Book a demo on WhatsApp" }: { label?: string }) {
 }
 
 export default function SkyframePage() {
-  const sample = portfolioFor("xr").find((p) => p.placeholder);
   const reading = insightsForService(s.slug).slice(0, 3);
   const video = x.media.video;
 
@@ -83,14 +80,7 @@ export default function SkyframePage() {
               <div className="absolute inset-0 bg-paper">
                 <Image src="/skyframe/brand/skyframe-xr-stacked.png" alt="Skyframe XR logo" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-10" />
               </div>
-            ) : (
-              sample && (
-                <>
-                  <Image src={sample.image.src} alt={sample.image.alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-                  <SampleBadge className="absolute left-3 top-3" />
-                </>
-              )
-            )}
+            ) : null}
           </div>
         </div>
       </section>

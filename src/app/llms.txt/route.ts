@@ -21,9 +21,9 @@ export function GET() {
 
 Tagline: "${company.tagline}" Formerly ${company.formerName}. CAC RC ${company.rcNumber}.
 Head office: ${company.offices[0].streetAddress}, ${company.offices[0].addressLocality}, ${company.offices[0].countryName}. Second studio: ${company.offices[1].addressLocality}, ${company.offices[1].addressRegion}.
-Hubs: ${company.hubs.join(", ")}. Clients in: ${company.areaServed.join(", ")}.
+Offices: Abuja and Bida. ${company.serving}. Clients in: ${company.areaServed.join(", ")}.
 Serves: ${company.audiences.join(", ")}.
-Contact: ${company.emails.primary} (also ${company.emails.secondary}), phone ${company.phones.map((p) => p.display).join(", ")}, WhatsApp ${whatsapp.display} (${whatsapp.url.split("?")[0]}).
+Contact: ${company.emails.primary}, phone ${company.phones.map((p) => p.display).join(", ")}, WhatsApp ${whatsapp.display} (${whatsapp.url.split("?")[0]}).
 
 ## ${disciplines["3d"].name} (core)
 ${svc("3d")}

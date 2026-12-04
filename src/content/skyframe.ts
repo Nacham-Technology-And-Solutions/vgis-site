@@ -27,7 +27,7 @@ export const skyframe = {
   byline: "by VGIS®",
   /** Owner (14 Nov 2026): Skyframe XR contact is this Gmail plus the VGIS WhatsApp only. */
   email: "skyframe.xr@gmail.com",
-  ownership: "Skyframe XR is developed and owned by Visual Graphics Illustration Services Ltd (VGIS).",
+  ownership: "Skyframe XR is developed and owned by Visual Graphics Illustration Services Limited (VGIS).",
   category: "Real Estate Technology", // cover subtitle
 
   /** Pitch deck tagline (verbatim). */
@@ -138,7 +138,7 @@ export const skyframe = {
     },
     {
       q: "Who is behind Skyframe XR?",
-      a: "Skyframe XR is developed and owned by Visual Graphics Illustration Services Ltd (VGIS), the Abuja-based design and 3D visualisation studio.",
+      a: "Skyframe XR is developed and owned by Visual Graphics Illustration Services Limited (VGIS), the Abuja-based design and 3D visualisation studio.",
     },
     {
       q: "What equipment do clients need?",

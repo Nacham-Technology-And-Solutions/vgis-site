@@ -25,7 +25,8 @@ export const company = {
     applications: ["NG/TM/O/2024/265289", "NG/TM/O/2024/265290", "NG/TM/O/2024/265294"],
     classes: [9, 35, 42],
   },
-  emails: { primary: "info@3dvgis.com", secondary: "3d.vgis.ltd@gmail.com" },
+  /** info@3dvgis.com is the only public email (owner, 4 Dec 2026). Never publish the Gmail address. */
+  emails: { primary: "info@3dvgis.com" },
   phones: [
     { display: "+234 811 285 3404", e164: "+2348112853404", whatsapp: true },
     { display: "+234 707 247 5996", e164: "+2347072475996", whatsapp: false },
@@ -50,7 +51,8 @@ export const company = {
       countryName: "Nigeria",
     },
   ],
-  hubs: ["Abuja", "Lagos", "Bida"],
+  /** Offices are Abuja and Bida only. There is no Lagos address or phone: Lagos is served, not an office. */
+  serving: "Serving Lagos, across Nigeria and worldwide",
   areaServed: ["Nigeria", "Canada", "United States", "Saint Lucia"],
   /** "Clients in" line on About. "The Globe" is display only; areaServed (countries) feeds the schema markup. */
   clientsIn: ["Nigeria", "Canada", "United States", "Saint Lucia", "The Globe"],

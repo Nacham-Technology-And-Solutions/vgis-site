@@ -16,7 +16,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
             <span className="bg-white p-1"><Logo height={44} priority /></span>
             <span className="hidden leading-tight sm:block">
               <span className="block font-display text-2xl tracking-wide">VGIS®</span>
-              <span className="block text-[11px] text-muted">Visual Graphics Illustration Services Ltd</span>
+              <span className="block text-[11px] text-muted">Visual Graphics Illustration Services Limited</span>
             </span>
           </Link>
           <div className="flex items-center gap-3">

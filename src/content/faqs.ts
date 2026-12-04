@@ -12,7 +12,7 @@ export const companyFaqs: Faq[] = [
   },
   {
     q: "Where is VGIS located?",
-    a: "VGIS's head office is at 16 Usuma Street, Maitama, Abuja, Nigeria, with a second studio in Bida, Niger State. The team works across Abuja, Lagos and Bida and serves clients in Nigeria, Canada, the United States and Saint Lucia.",
+    a: "VGIS's head office is at 16 Usuma Street, Maitama, Abuja, Nigeria, with a second studio in Bida, Niger State. VGIS serves clients in Lagos, across Nigeria and worldwide, including Canada, the United States and Saint Lucia.",
   },
   {
     q: "Who does VGIS work with?",

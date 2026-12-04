@@ -10,7 +10,7 @@ import { graph, projectSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 const description =
-  "VGIS work: signature projects St Helen Hotel, White Avenue Real Estate, Spicy Kingdom and Kavacha Garden, plus architectural design, 3D visualisation, XR, campaigns and branding.";
+  "VGIS signature projects, including St Helen Hotel, White Avenue Real Estate, Spicy Kingdom and Kavacha Garden, plus 3D, XR, campaign and branding work.";
 
 export const metadata = pageMetadata({ title: "Work: 3D Visualisation, XR, Campaigns & Branding", description, path: "/work" });
 
@@ -29,7 +29,7 @@ export default function WorkPage() {
       />
 
       <section id="signature" className="wrap scroll-mt-24 py-16 sm:py-20">
-        <SectionHead num="01" eyebrow="Signature work" title="Hallmark projects" />
+        <SectionHead num="01" eyebrow="Work" title="Signature projects" />
         <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {signature.map((p) => <ProjectCard key={p.slug} p={p} />)}
         </div>
@@ -38,9 +38,6 @@ export default function WorkPage() {
       <section className="wrap border-t border-line py-16 sm:py-20">
         <SectionHead num="02" eyebrow="Portfolio" title="Browse by discipline" />
         <div className="mt-10"><PortfolioGrid items={portfolio} /></div>
-        <p className="mt-8 text-xs text-muted">
-          Items marked &ldquo;Sample&rdquo; are placeholders, not client work.
-        </p>
       </section>
 
       {textOnly.length > 0 && (

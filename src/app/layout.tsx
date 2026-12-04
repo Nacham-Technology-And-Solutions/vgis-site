@@ -10,8 +10,8 @@ import { SITE_URL, company } from "@/content/site";
 import { graph, organizationSchema, officeSchemas, personSchemas, websiteSchema } from "@/lib/schema";
 import { ogDefaults, twitterDefaults } from "@/lib/seo";
 
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas", display: "swap", adjustFontFallback: false });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | VGIS®",
   },
   description:
-    "VGIS is an Abuja-based studio creating photorealistic 3D architectural and product renders, cinematic walkthroughs, AR/VR and brand identity for developers and businesses.",
+    "VGIS is a 3D architectural visualisation and branding studio in Abuja: photorealistic renders, walkthrough films, AR/VR and brand identity for developers.",
   applicationName: "VGIS®",
   authors: [{ name: company.legalName, url: SITE_URL }],
   creator: company.legalName,

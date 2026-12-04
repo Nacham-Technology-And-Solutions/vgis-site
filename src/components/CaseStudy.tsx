@@ -229,7 +229,7 @@ export function CaseStudyView({ p, cs }: { p: Project; cs: CaseStudy }) {
               <h2 className="mt-3 text-5xl sm:text-6xl group-hover:link-underline">{next.name}</h2>
               <p className="mt-3 text-muted">{nextCs.headline}</p>
             </div>
-            <ProjectVisual p={next} />
+            <ProjectVisual p={next} decorative />
           </Link>
         </section>
       )}

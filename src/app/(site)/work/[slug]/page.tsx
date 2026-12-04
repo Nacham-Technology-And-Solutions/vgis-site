@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getProject, projects } from "@/content/projects";
+import { getProject, projects, relatedProjects, type Project } from "@/content/projects";
 import { getService, serviceHref } from "@/content/services";
 import { CtaBand, PageHero, ProjectCard, ProjectVisual, SectionHead } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,7 +12,7 @@ import { brandForProject } from "@/content/brands";
 import { BrandBoards } from "@/components/BrandBoards";
 import { Zoomable } from "@/components/Lightbox";
 import { graph, projectSchema, webPageSchema } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, fitDescription, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,20 +21,35 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
+/** Lower-cases the first letter unless the first word is an acronym or proper noun such as "3D" or "VGIS". */
+const lcFirst = (s: string) => (/^[A-Z](?:[a-z]|\s)/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+const firstSentence = (s: string) => s.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? s;
+
+/** Whole-sentence meta description, never cut mid-word (Cedarwood used to end "A VGIS 3d visu"). */
+function projectDescription(p: Project): string {
+  const cs = getCaseStudy(p.slug);
+  if (cs) return fitDescription([cs.headline, firstSentence(cs.brief), `A case study by VGIS®, Abuja.`]);
+  const where = [p.location, p.year].filter(Boolean).join(", ");
+  const name = `${p.name}${where ? ` (${where})` : ""}`;
+  const client = p.client && p.client.name !== p.name ? `For ${p.client.name}.` : undefined;
+  const lead = p.images[0]?.alt;
+  // Manifest projects only have a scope line ("Concept and 3D visualisation."): name it, credit VGIS, then
+  // describe the lead render so the description says what the page actually shows.
+  if (p.summary === p.scope)
+    return fitDescription([`${name}: ${lcFirst(p.scope.replace(/\.$/, ""))} by VGIS®, Abuja.`, client, lead]);
+  const named = `${name}: ${lcFirst(p.summary)}`;
+  return fitDescription([named.length <= 160 ? named : p.summary, client, `${p.category} by VGIS®, Abuja.`]);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  const cs = getCaseStudy(p.slug);
-  if (cs)
-    return pageMetadata({
-      title: `${p.name}${p.year ? ` (${p.year})` : ""}: case study`,
-      description: cs.headline.slice(0, 160),
-      path: `/work/${p.slug}`,
-    });
+  const lead = p.images[0];
   return pageMetadata({
-    title: `${p.name}${p.year ? ` (${p.year})` : ""}: ${p.category}`,
-    description: `${p.summary} A VGIS ${p.category.toLowerCase()} project.`.slice(0, 160),
+    title: `${p.name}${p.year ? ` (${p.year})` : ""}: ${getCaseStudy(p.slug) ? "case study" : p.category}`,
+    description: projectDescription(p),
     path: `/work/${p.slug}`,
+    ...(lead ? { image: { url: absoluteUrl(lead.src), width: lead.width, height: lead.height, alt: lead.alt } } : {}),
   });
 }
 
@@ -44,9 +59,7 @@ export default async function ProjectPage({ params }: Props) {
   const path = `/work/${p.slug}`;
   const svc = p.services.map(getService).filter((s) => s !== undefined);
   // Related work: same discipline, and only projects with something to show.
-  const more = projects
-    .filter((x) => x.slug !== p.slug && x.discipline === p.discipline && (x.images.length > 0 || brandForProject(x.slug)))
-    .slice(0, 3);
+  const more = relatedProjects(p, (x) => x.images.length > 0 || !!brandForProject(x.slug));
 
   const cs = getCaseStudy(p.slug);
   if (cs)

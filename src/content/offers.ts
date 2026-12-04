@@ -63,7 +63,7 @@ export const offers: Offer[] = [
       { q: "What do you need from me?", a: "Your architectural plans and elevations, or a 3D model if you have one, plus the site location and any reference images. We confirm the scope with you in the Blueprint & agreement stage." },
       { q: "Do I get to review the work before it is final?", a: "Yes. You review an initial 3D model and composition at the Sketch preview stage, before final lighting, materials and rendering." },
       { q: "Can you also design the brochure and adverts?", a: "Yes. Our 2D studio can turn the renders into your brand, brochures, billboards and social content, so everything comes from one team." },
-      { q: "Do you work with developers outside Abuja?", a: "Yes. We work from Abuja, Lagos and Bida and serve clients in Nigeria, Canada, the United States and Saint Lucia. Briefs and reviews work remotely." },
+      { q: "Do you work with developers outside Abuja?", a: "Yes. We work from Abuja and Bida and serve clients in Lagos, across Nigeria and worldwide, including Canada, the United States and Saint Lucia. Briefs and reviews work remotely." },
     ],
     meta: {
       title: "3D Renders for Off-Plan Developments | VGIS®",

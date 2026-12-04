@@ -10,14 +10,15 @@ export function Header() {
         Skip to content
       </a>
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3" aria-label="VGIS® home">
+        <Link href="/" className="flex items-center gap-3">
+          <span className="sr-only">VGIS® home</span>
           {/* Logo is white-backed; the panel keeps clear space on any background */}
           <span className="bg-white p-1">
             <Logo height={44} priority />
           </span>
           <span className="hidden leading-tight xl:block">
             <span className="block font-display text-2xl tracking-wide">VGIS®</span>
-            <span className="block text-[11px] text-muted">Visual Graphics Illustration Services Ltd</span>
+            <span className="block text-[11px] text-muted">Visual Graphics Illustration Services Limited</span>
           </span>
         </Link>
 

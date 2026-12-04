@@ -29,7 +29,7 @@ export default async function OgImage() {
             <span>Bridging the gap between</span>
             <span><span style={{ color: "#FF6600" }}>imagination</span>&nbsp;and reality.</span>
           </div>
-          <div style={{ display: "flex", fontSize: 30, color: "#B5B5B5", letterSpacing: 2 }}>VISUAL GRAPHICS ILLUSTRATION SERVICES LTD · ABUJA</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#B5B5B5", letterSpacing: 2 }}>VISUAL GRAPHICS ILLUSTRATION SERVICES LIMITED · ABUJA</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", marginLeft: 48 }}>
           <div style={{ display: "flex", background: "#fff", padding: 24 }}>

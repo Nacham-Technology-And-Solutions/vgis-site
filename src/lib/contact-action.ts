@@ -1,6 +1,7 @@
 "use server";
 
 import { company, whatsapp } from "@/content/site";
+import { checkFormToken, createFormToken } from "@/lib/form-token";
 
 export type ContactState = { status: "idle" | "ok" | "error"; message?: string };
 
@@ -18,9 +19,28 @@ const fallback = `Please WhatsApp ${company.phones[0].display} or email ${compan
  * Env (Vercel): RESEND_API_KEY, CONTACT_TO_EMAIL (comma-separated), CONTACT_FROM_EMAIL (verified domain),
  * optional CONTACT_REPLY_TO (where clients' replies to the auto-reply go; defaults to the site's main email).
  */
+/** Signed load time for the spam guard; the form fetches one when it mounts (see form-token.ts). */
+export async function issueFormToken(): Promise<string> {
+  return createFormToken();
+}
+
 export async function sendEnquiry(_prev: ContactState, form: FormData): Promise<ContactState> {
-  // Honeypot: real users never fill this hidden field.
-  if (clean(form.get("company_website"))) return { status: "ok" };
+  // Spam guard, server-side. Bots get a normal-looking "ok" so they learn nothing; nothing is sent.
+  // 1. Honeypot: real users never see or fill this field.
+  if (clean(form.get("company_website"))) {
+    console.warn("Enquiry dropped: honeypot filled");
+    return { status: "ok" };
+  }
+  // 2. Minimum time: the form must have been open for a few seconds, proven by a server-signed token.
+  const token = checkFormToken(clean(form.get("form_token"), 200));
+  if (token === "too-fast") {
+    console.warn("Enquiry dropped: submitted too fast");
+    return { status: "ok" };
+  }
+  if (token !== "ok") {
+    console.warn(`Enquiry rejected: form token ${token}`);
+    return { status: "error", message: `Please reload the page and try again. ${fallback}.` };
+  }
 
   const name = clean(form.get("name"), 120);
   const phone = clean(form.get("phone"), 40);

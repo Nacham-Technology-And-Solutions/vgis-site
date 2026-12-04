@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { beforeYouBuild as c } from "@/content/campaigns";
 import { reason, reasonsClosing } from "@/content/knowledge/80-reasons";
-import { beforeAfter } from "@/content/portfolio";
 import { company } from "@/content/site";
-import { FaqList } from "@/components/blocks";
-import { BeforeAfterSlider } from "@/components/portfolio";
+import { DesignedProjectFigure, FaqList } from "@/components/blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { AudiencePicker, AudienceReasons } from "@/components/Audience";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/WhatsApp";
@@ -53,7 +51,7 @@ export default function BeforeYouBuildPage() {
             <p className="eyebrow mt-10">I am a…</p>
             <div className="mt-3"><AudiencePicker audiences={c.audiences} /></div>
           </div>
-          <BeforeAfterSlider {...beforeAfter} />
+          <DesignedProjectFigure />
         </div>
       </section>
 

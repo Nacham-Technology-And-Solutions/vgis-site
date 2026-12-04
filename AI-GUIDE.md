@@ -1,0 +1,48 @@
+# AI-GUIDE: vgis-site (3dvgis.com)
+
+A quick guide for any AI (or person) picking this repo up. Keep it short and current. Times are WAT (UTC+1).
+The full history of changes is in [ACTIVITY-LOG.md](ACTIVITY-LOG.md). The architecture and SEO plan is in [docs/REBUILD-PLAN.md](docs/REBUILD-PLAN.md).
+
+## What this is
+
+The VGIS® website (Visual Graphics Illustration Services Limited), built with Next.js 15 and served on Vercel at https://3dvgis.com.
+
+- **Production branch:** `claude/relaxed-ptolemy-xxos0x`. It is the repo's default branch; there is no `main`. Merging a PR into it deploys production.
+- **Previews:** every PR or branch push gets a Vercel preview URL. Previews are `noindex` (see `src/app/robots.ts`).
+- **Facts and copy** live in `src/content/*`. Pages, JSON-LD, the sitemap and `llms.txt` all read from there.
+
+## House rules (owner)
+
+- No invented facts, quotes, testimonials, stats or people. Never restore the "fourteen years / 190 engagements" claim.
+- No sample or stock images presented as work. Samples were removed on 4 Dec 2026, and a post with no real image shows none.
+- **info@3dvgis.com is the only public email.** Never publish the Gmail address.
+- Offices are **Abuja and Bida** only. There is no Lagos address or phone. Wording: "serving Lagos, across Nigeria and worldwide".
+- Spell the company **Limited**, never Ltd or LTD.
+- One name for the project section: **Signature projects**.
+- Don't change prices, client names or the brand. Use the official logo unaltered. Leave Google Business Profile alone.
+- Anything risky, costly or hard to undo (production deploys included) needs the owner's OK first.
+
+## Guard rails in code
+
+- `pageMetadata()` (`src/lib/seo.ts`) **fails the build** if a meta description is over 160 characters. Use `fitDescription()` to join whole sentences without cutting one in half.
+- `projects.ts` fails the build if two project pages would share a lead (share) image.
+- Project cards use `alt=""` on their image, because the link already names the project. The full alt text stays on the project's own page.
+- **Contact form spam guard** (`src/lib/form-token.ts`, `src/lib/contact-action.ts`): a honeypot field plus a server-signed load time. A form submitted in under 4 s, or with the honeypot filled, gets a fake "ok" and nothing is sent. A missing or forged token gets an error. The secret is `CONTACT_FORM_SECRET`, falling back to `RESEND_API_KEY`.
+- **Sitemap dates:** `npm run lastmod` writes `src/content/lastmod.generated.ts` from git history (each page's own content block). Run it after committing content changes, then commit the generated file.
+
+## Status (4 Dec 2026)
+
+3dvgis.com audit fixes, approved by Precious on 4 Dec (Agent OS #352/#353), done in two rounds:
+
+- **Round 1 (quick fixes):** branch `claude/seo-round-1`, done.
+- **Round 2 (structure: JSON-LD, server-rendered testimonials, case-study template):** next.
+
+## How to continue
+
+```bash
+npm ci
+npm run build                 # must pass: it checks meta lengths and share images
+npx next start -p 3217        # local check (3100 is often taken by another site)
+```
+
+Verify on the preview: view-source for the H1, meta and JSON-LD; validate the schema (validator.schema.org / Rich Results Test); count meta lengths; test the contact form.

@@ -642,7 +642,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/michael-nwosu/04-exterior-15.jpg",
         "width": 1920,
         "height": 1080,
-        "alt": "A supporting exterior view of the house.",
+        "alt": "A street view of a two-storey cream house with a flat roof, a stone-clad wall, a double garage and cars on the driveway, with palms and trees behind.",
         "title": "Exterior 15",
         "hero": false
       }
@@ -839,7 +839,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/coco-jerk/04-interior-6.jpg",
         "width": 2400,
         "height": 1350,
-        "alt": "A supporting still of the Coco Jerk space.",
+        "alt": "A view across a marble counter toward the Coco Jerk ordering point, with palm-tree graphics on a green wall, timber slats and customers queuing.",
         "title": "Interior 6",
         "hero": false
       }
@@ -907,7 +907,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/josh/06-master-bathroom.jpg",
         "width": 1350,
         "height": 2400,
-        "alt": "The master bathroom interior.",
+        "alt": "A master bathroom with a rainfall shower, a floating timber vanity under a marble basin, a round mirror and marble-veined tiles.",
         "title": "Master bathroom",
         "hero": false
       }
@@ -1052,7 +1052,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/cape-studio/02-dining.jpg",
         "width": 2304,
         "height": 2304,
-        "alt": "A dining interior at Cape Studio.",
+        "alt": "A white dining corner at Cape Studio: a timber table with bentwood chairs, a starburst pendant and framed artwork on the walls.",
         "title": "Dining room",
         "hero": false
       },
@@ -1060,7 +1060,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/cape-studio/03-kitchen.jpg",
         "width": 2400,
         "height": 1350,
-        "alt": "A kitchen interior at Cape Studio.",
+        "alt": "A Cape Studio kitchen with a grey marble waterfall island, glass bar stools, a range cooker under a black hood and brass globe pendants.",
         "title": "Kitchen",
         "hero": false
       },
@@ -1068,7 +1068,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/cape-studio/04-master-bedroom.jpg",
         "width": 2400,
         "height": 1350,
-        "alt": "The master bedroom interior at Cape Studio.",
+        "alt": "The Cape Studio master bedroom: a low bed under a lit ceiling coffer, white boucle armchairs, a round coffee table and dark curtains.",
         "title": "Master bedroom",
         "hero": false
       },
@@ -1076,7 +1076,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/cape-studio/05-interior-5.jpg",
         "width": 1024,
         "height": 858,
-        "alt": "A further interior view at Cape Studio.",
+        "alt": "A Cape Studio dining room with houndstooth and grey chairs around a white table, a ring pendant and full-height white curtains.",
         "title": "Interior 5",
         "hero": false
       }
@@ -1119,7 +1119,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/greenbelt/03-interior-2.jpg",
         "width": 2400,
         "height": 1340,
-        "alt": "An interior of the Greenbelt space.",
+        "alt": "A Greenbelt dining room with red leather booths, timber tables set for dinner, pendant lamps, dark floors and diners by tall windows.",
         "title": "Interior 2",
         "hero": false
       },
@@ -1127,7 +1127,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/greenbelt/04-interior-3.jpg",
         "width": 2400,
         "height": 1340,
-        "alt": "A further interior of the Greenbelt space.",
+        "alt": "The Greenbelt bar and dining floor: a bar lit in red and gold, terracotta walls, olive trees, booths and guests talking between the tables.",
         "title": "Interior 3",
         "hero": false
       }
@@ -1231,7 +1231,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/victoria-mansions/03-exterior-9.jpg",
         "width": 1920,
         "height": 1080,
-        "alt": "Another exterior angle of Victoria Mansions.",
+        "alt": "A shaded side walk at Victoria Mansions: a timber pergola, a lounger on the lawn, downlit soffits and a wall of climbing ivy.",
         "title": "Exterior 9",
         "hero": false
       },
@@ -1239,7 +1239,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/victoria-mansions/04-exterior-12.jpg",
         "width": 1920,
         "height": 1080,
-        "alt": "A supporting exterior of Victoria Mansions.",
+        "alt": "A top-down view of Victoria Mansions: four terraced houses with dark pitched roofs, a shared drive, lawns and a small garden court.",
         "title": "Exterior 12",
         "hero": false
       }
@@ -1389,7 +1389,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/windi/02-living-room-9.jpg",
         "width": 2400,
         "height": 1350,
-        "alt": "A further view of the Windi living room.",
+        "alt": "The Windi living room: a crystal chandelier, grey sofas, a TV wall with timber shelving, and mustard curtains over sheer drapes.",
         "title": "Living room 9",
         "hero": false
       },
@@ -1453,7 +1453,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/tusnny/04-secondary-logo.png",
         "width": 2000,
         "height": 600,
-        "alt": "The Tusnny secondary logo.",
+        "alt": "The Tusnny secondary logo: the raised-hand t on teal beside the full name, Tech-United Solutions for Networking, Nurturing, and Youth.",
         "title": "Secondary logo",
         "hero": false
       },
@@ -1461,7 +1461,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/tusnny/05-colors.png",
         "width": 1250,
         "height": 1000,
-        "alt": "The Tusnny colour board.",
+        "alt": "The Tusnny colour board: black, teal #1D647D and red #A20202, each with its RGB and CMYK values and lighter tints.",
         "title": "Colour board",
         "hero": false
       },
@@ -1509,7 +1509,7 @@ export const manifestProjects: ManifestProject[] = [
         "src": "/work/infra-tech-capital/03-symbol.png",
         "width": 2000,
         "height": 2000,
-        "alt": "The Infra-Tech Capital symbol on its own.",
+        "alt": "The Infra-Tech Capital symbol on its own: the letters ITC in charcoal, cut through by a crimson bar.",
         "title": "Symbol",
         "hero": false
       },

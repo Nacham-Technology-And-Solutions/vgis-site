@@ -55,7 +55,7 @@ export const services: Service[] = [
     name: "Concept, design & working drawings",
     seoTitle: "Architectural Design & Working Drawings, Abuja",
     description:
-      "Architectural concept, design and full working drawings (architectural, mechanical, electrical) and 3D visualisation in 2–5 days, all together, from VGIS in Abuja.",
+      "Architectural concept, design and working drawings (architectural, mechanical, electrical) plus 3D visualisation in 2–5 days, all together, from VGIS, Abuja.",
     answer:
       "VGIS takes a project from idea to buildable plans: concept, design and full working drawings covering architectural, mechanical and electrical. The same team then visualises the design in photorealistic 3D, and the whole journey from idea to plans to 3D typically takes 2–5 days in total, so you can approve, present and market it before construction.",
     deliverables: [

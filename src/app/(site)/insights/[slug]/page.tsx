@@ -8,7 +8,6 @@ import { anyPortfolioItem } from "@/content/portfolio";
 import { getService, serviceHref } from "@/content/services";
 import { company, whatsapp } from "@/content/site";
 import { Breadcrumbs } from "@/components/blocks";
-import { SampleBadge } from "@/components/portfolio";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/WhatsApp";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, ids, webPageSchema } from "@/lib/schema";
@@ -25,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getInsight((await params).slug);
   if (!p) return {};
   const m = pageMetadata({ title: p.title, description: p.description, path: `/insights/${p.slug}`, ogType: "article" });
-  const img = anyPortfolioItem(p.image)?.image;
+  const img = (p.image ? anyPortfolioItem(p.image) : undefined)?.image;
   // Article image first; the generated brand card stays as the fallback.
   const images = img ? [{ url: img.src, width: img.width, height: img.height, alt: img.alt }, ...ogDefaults.images] : ogDefaults.images;
   return {
@@ -43,7 +42,7 @@ export default async function InsightPage({ params }: Props) {
   const path = `/insights/${p.slug}`;
   const svc = getService(p.service)!;
   const related = (p.related ?? []).map(getService).filter((s) => s !== undefined);
-  const img = anyPortfolioItem(p.image);
+  const img = (p.image ? anyPortfolioItem(p.image) : undefined);
   const more = insights.filter((x) => x.slug !== p.slug).slice(0, 3);
 
   return (
@@ -82,7 +81,6 @@ export default async function InsightPage({ params }: Props) {
         {img && (
           <figure className="relative mb-12 aspect-[16/9] overflow-hidden bg-ink">
             <Image src={img.image.src} alt={img.image.alt} fill priority sizes="(min-width: 1024px) 900px, 100vw" className="object-cover" />
-            {img.placeholder && <SampleBadge className="absolute left-3 top-3" />}
           </figure>
         )}
 

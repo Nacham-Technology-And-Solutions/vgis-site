@@ -38,7 +38,6 @@ export default function ContactPage() {
             <h2 className="eyebrow">Email</h2>
             <p className="mt-2 space-y-1">
               <a href={`mailto:${company.emails.primary}`} className="block text-lg link-underline">{company.emails.primary}</a>
-              <a href={`mailto:${company.emails.secondary}`} className="block text-muted hover:link-underline">{company.emails.secondary}</a>
             </p>
           </div>
           <div>

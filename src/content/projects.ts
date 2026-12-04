@@ -251,9 +251,12 @@ const whiteAvenueParts = [bySlug.get("cedarwood-city-estate"), extra.find((e) =>
 );
 const wa = bySlug.get("white-avenue-real-estate");
 if (wa) {
+  // Lead with views that are not Cedarwood's or Colour Code's own lead image, so each page has its own share image.
+  const leads = whiteAvenueParts.map((x) => x.images[0]).filter(Boolean);
+  const rest = whiteAvenueParts.flatMap((x) => x.images.slice(1));
   bySlug.set("white-avenue-real-estate", {
     ...wa,
-    images: whiteAvenueParts.flatMap((x) => x.images),
+    images: [...rest, ...leads],
     youtubeIds: [...new Set(whiteAvenueParts.flatMap((x) => x.youtubeIds ?? []))],
   });
 }
@@ -272,7 +275,28 @@ export const projects: Project[] = [
 
 for (const c of caseStudies) if (!projects.some((p) => p.slug === c.slug)) throw new Error(`Case study "${c.slug}" has no project`);
 
+// Each project page shares its own lead image (Open Graph). Fail the build if two pages would share one.
+{
+  const seen = new Map<string, string>();
+  for (const p of projects) {
+    const lead = p.images[0]?.src;
+    if (!lead) continue;
+    if (seen.has(lead)) throw new Error(`Projects "${seen.get(lead)}" and "${p.slug}" share the lead image ${lead}`);
+    seen.set(lead, p.slug);
+  }
+}
+
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/**
+ * Related work for a project page: the next projects after this one in the same discipline (wrapping round),
+ * so each page links to a different set instead of every page repeating the first three.
+ */
+export function relatedProjects(p: Project, hasVisual: (x: Project) => boolean, n = 3): Project[] {
+  const pool = projects.filter((x) => x.discipline === p.discipline && hasVisual(x));
+  const i = pool.findIndex((x) => x.slug === p.slug);
+  return [...pool.slice(i + 1), ...pool.slice(0, Math.max(i, 0))].filter((x) => x.slug !== p.slug).slice(0, n);
+}
 /** Signature projects in case-study order. */
 export const signatureProjects = () =>
   projects.filter((p) => p.signature).sort((a, b) => order(a.slug) - order(b.slug));

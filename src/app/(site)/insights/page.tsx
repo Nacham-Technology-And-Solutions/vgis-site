@@ -4,7 +4,6 @@ import { insights } from "@/content/insights";
 import { anyPortfolioItem } from "@/content/portfolio";
 import { getService } from "@/content/services";
 import { CtaBand, PageHero } from "@/components/blocks";
-import { SampleBadge } from "@/components/portfolio";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, webPageSchema } from "@/lib/schema";
 import { pageMetadata, absoluteUrl } from "@/lib/seo";
@@ -33,15 +32,14 @@ export default function InsightsIndex() {
       <section className="wrap py-16 sm:py-20">
         <div className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => {
-            const img = anyPortfolioItem(p.image);
+            const img = (p.image ? anyPortfolioItem(p.image) : undefined);
             const svc = getService(p.service);
             return (
               <article key={p.slug} className="group">
                 <Link href={`/insights/${p.slug}`} className="block">
                   {img && (
                     <div className="relative aspect-[16/10] overflow-hidden bg-ink">
-                      <Image src={img.image.src} alt={img.image.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                      {img.placeholder && <SampleBadge className="absolute left-3 top-3" />}
+                      <Image src={img.image.src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                     </div>
                   )}
                   <p className="eyebrow mt-5">{svc?.name}</p>

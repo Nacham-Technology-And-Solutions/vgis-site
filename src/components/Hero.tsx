@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { hero } from "@/content/portfolio";
-import { SampleBadge } from "./portfolio";
 
 /**
  * Full-bleed hero: a render (or a muted looping reel when `hero.reelMp4` is set) behind the headline.
@@ -37,9 +36,12 @@ export function Hero() {
 
       <div className="wrap flex min-h-[78svh] flex-col justify-end pb-14 pt-24 sm:min-h-[86svh] sm:pb-20">
         <p className="eyebrow">Design · 3D visualisation · XR · Branding · Campaigns · Abuja</p>
-        <h1 className="mt-5 max-w-5xl text-[60px] sm:text-[104px] lg:text-[128px]">
-          Bridging the gap between <span className="text-orange">imagination</span> and reality.
+        <h1 className="mt-5 max-w-5xl text-[52px] sm:text-[84px] lg:text-[104px]">
+          3D architectural visualisation &amp; branding studio in Abuja
         </h1>
+        <p className="mt-4 max-w-4xl font-display text-3xl leading-none sm:text-5xl">
+          Bridging the gap between <span className="text-orange">imagination</span> and reality.
+        </p>
         <p className="mt-6 max-w-2xl text-lg text-white/80">
           Concept, design and working drawings, then photorealistic 3D renders, walkthrough films and interactive AR/VR, plus
           the brand and campaigns that sell them.
@@ -49,7 +51,6 @@ export function Hero() {
           <Link href="/work" className="btn btn-ghost"><span>See the work</span></Link>
         </div>
       </div>
-      {hero.placeholder && <SampleBadge className="absolute bottom-4 right-4 hidden sm:block" />}
     </section>
   );
 }

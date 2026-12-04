@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Faq, Service } from "@/content/services";
-import type { Project } from "@/content/projects";
+import { getProject, type Project } from "@/content/projects";
 import type { Process } from "@/content/process";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbSchema, graph } from "@/lib/schema";
@@ -80,10 +80,10 @@ export function SectionHead({ num, eyebrow, title, intro }: { num?: string; eyeb
 }
 
 /* ---------- Answer box: the quotable, answer-first summary (AEO) ---------- */
-export function AnswerBox({ question, children }: { question: string; children: ReactNode }) {
+export function AnswerBox({ question, children, as: Heading = "h2" }: { question: string; children: ReactNode; as?: "h2" | "h3" }) {
   return (
     <div className="border-l-4 border-orange bg-panel p-6 sm:p-8">
-      <p className="eyebrow">{question}</p>
+      <Heading className="text-4xl sm:text-5xl">{question}</Heading>
       <p className="mt-3 text-lg leading-relaxed sm:text-xl">{children}</p>
     </div>
   );
@@ -119,13 +119,17 @@ export function ServiceCard({ s, index }: { s: Service; index: number }) {
 }
 
 /* ---------- Project visual: real image if supplied, otherwise a branded plan-sheet panel ---------- */
-export function ProjectVisual({ p, priority = false, sizes = "(min-width: 1024px) 33vw, 100vw" }: { p: Project; priority?: boolean; sizes?: string }) {
+/**
+ * `decorative`: the image sits inside a link that already names the project (cards), so it gets alt="" and
+ * screen readers hear the name once. The full description is kept for the project's own page.
+ */
+export function ProjectVisual({ p, priority = false, sizes = "(min-width: 1024px) 33vw, 100vw", decorative = false }: { p: Project; priority?: boolean; sizes?: string; decorative?: boolean }) {
   const brand = brandForProject(p.slug);
   if (brand) {
     // Brand work: the logo on the brand's own colour, never cropped.
     return (
       <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-line p-[12%]" style={{ background: brand.ground }}>
-        <Image src={brand.logo.src} alt={brand.logo.alt} width={brand.logo.width} height={brand.logo.height} sizes={sizes} priority={priority} unoptimized={brand.logo.src.endsWith(".svg")} className="h-auto max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Image src={brand.logo.src} alt={decorative ? "" : brand.logo.alt} width={brand.logo.width} height={brand.logo.height} sizes={sizes} priority={priority} unoptimized={brand.logo.src.endsWith(".svg")} className="h-auto max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
       </div>
     );
   }
@@ -133,12 +137,12 @@ export function ProjectVisual({ p, priority = false, sizes = "(min-width: 1024px
   if (img) {
     return (
       <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-        <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Image src={img.src} alt={decorative ? "" : img.alt} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       </div>
     );
   }
   return (
-    <div className="band plan-grid relative flex aspect-[4/3] flex-col justify-between p-5" role="img" aria-label={`${p.name}, ${p.category}`}>
+    <div className="band plan-grid relative flex aspect-[4/3] flex-col justify-between p-5" {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": `${p.name}, ${p.category}` })}>
       <div className="flex justify-between text-[11px] uppercase tracking-[0.14em] text-ink-muted">
         <span>{p.category}</span>
         <span>{p.year ?? "VGIS"}</span>
@@ -153,7 +157,7 @@ export function ProjectCard({ p }: { p: Project }) {
   const cs = getCaseStudy(p.slug);
   return (
     <Link href={`/work/${p.slug}`} className="group block">
-      <ProjectVisual p={p} />
+      <ProjectVisual p={p} decorative />
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <h3 className="text-3xl">{p.name}</h3>
         {p.year && <span className="text-sm text-muted">{p.year}</span>}
@@ -209,5 +213,22 @@ export function CtaBand({ title = "Bring your project to life before it is built
         </div>
       </div>
     </section>
+  );
+}
+
+/* ---------- A real project render with its caption (replaced the sample drawing → model → render slider) ---------- */
+export function DesignedProjectFigure({ slug = "spicy-kingdom", file = "05-dining-night.jpg", dark = true }: { slug?: string; file?: string; dark?: boolean }) {
+  const p = getProject(slug);
+  const img = p?.images.find((i) => i.src.endsWith(`/${file}`)) ?? p?.images[0];
+  if (!p || !img) return null;
+  return (
+    <figure>
+      <Link href={`/work/${p.slug}`} className="group block overflow-hidden bg-ink">
+        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 60vw, 100vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]" />
+      </Link>
+      <figcaption className={`mt-3 text-sm ${dark ? "text-ink-muted" : "text-muted"}`}>
+        <Link href={`/work/${p.slug}`} className="link-underline">{p.name}{p.location ? `, ${p.location}` : ""}</Link>: concept, design and working drawings, then 3D visualisation.
+      </figcaption>
+    </figure>
   );
 }

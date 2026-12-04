@@ -1,14 +1,28 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { company } from "@/content/site";
 import { disciplineOrder, disciplines, servicesBy, serviceHref } from "@/content/services";
 import { signatureProjects } from "@/content/projects";
 import { companyFaqs } from "@/content/faqs";
-import { beforeAfter, featuredWork } from "@/content/portfolio";
-import { AnswerBox, CtaBand, FaqList, ProjectCard, SectionHead } from "@/components/blocks";
-import { BeforeAfterSlider, FeaturedGrid } from "@/components/portfolio";
+import { featuredWork } from "@/content/portfolio";
+import { AnswerBox, CtaBand, DesignedProjectFigure, FaqList, ProjectCard, SectionHead } from "@/components/blocks";
+import { FeaturedGrid } from "@/components/portfolio";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, graph, serviceListSchema, webPageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+
+/** Kept at or under 160 characters (checked at build time in seo.ts). */
+const description =
+  "VGIS is a 3D architectural visualisation and branding studio in Abuja: photorealistic renders, walkthrough films, AR/VR and brand identity for developers.";
+
+export const metadata: Metadata = pageMetadata({
+  title: "VGIS® | 3D Architectural Visualisation & Branding Studio, Abuja",
+  absoluteTitle: true,
+  description,
+  path: "/",
+});
+
 
 const homeFaqs = companyFaqs.slice(0, 6);
 
@@ -17,7 +31,7 @@ export default function HomePage() {
     <>
       <JsonLd
         data={graph(
-          webPageSchema({ path: "/", name: "VGIS® | 3D Architectural Visualisation & Branding Studio", description: company.definition }),
+          webPageSchema({ path: "/", name: "VGIS® | 3D Architectural Visualisation & Branding Studio", description }),
           serviceListSchema(),
           faqSchema(homeFaqs),
         )}
@@ -35,7 +49,7 @@ export default function HomePage() {
 
       {/* Work first: show, then tell */}
       <section className="wrap py-16 sm:py-24">
-        <SectionHead num="01" eyebrow="Selected work" title="See it before it's built" intro="Architecture, interiors, products, XR, campaigns and brand systems." />
+        <SectionHead num="01" eyebrow="Portfolio" title="See it before it's built" intro="Architecture, interiors, products, XR, campaigns and brand systems." />
         <div className="mt-10"><FeaturedGrid items={featuredWork()} /></div>
       </section>
 
@@ -57,7 +71,7 @@ export default function HomePage() {
             </p>
             <Link href="/process" className="mt-6 hidden font-semibold link-underline sm:inline-block">How we work →</Link>
           </div>
-          <BeforeAfterSlider {...beforeAfter} />
+          <DesignedProjectFigure />
         </div>
       </section>
 
@@ -84,13 +98,19 @@ export default function HomePage() {
 
       {/* Answer-first definition (AEO) */}
       <section className="wrap pb-16 sm:pb-24">
-        <AnswerBox question="What is VGIS?">{company.definition}</AnswerBox>
+        <AnswerBox question="What is VGIS?" as="h2">{company.definition}</AnswerBox>
+        <dl className="mt-6 grid gap-px border border-line bg-line text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div className="bg-paper p-5"><dt className="eyebrow">Company</dt><dd className="mt-1 text-base font-medium">{company.legalName}</dd></div>
+          <div className="bg-paper p-5"><dt className="eyebrow">Registration</dt><dd className="mt-1 text-base font-medium">RC {company.rcNumber}</dd></div>
+          <div className="bg-paper p-5"><dt className="eyebrow">Offices</dt><dd className="mt-1 text-base font-medium">Abuja and Bida</dd></div>
+          <div className="bg-paper p-5"><dt className="eyebrow">Clients</dt><dd className="mt-1 text-base font-medium">{company.serving}</dd></div>
+        </dl>
       </section>
 
       {/* Signature work */}
       <section className="border-t border-line">
         <div className="wrap py-16 sm:py-24">
-          <SectionHead num="03" eyebrow="Signature work" title="Hallmark projects" />
+          <SectionHead num="03" eyebrow="Work" title="Signature projects" />
           <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {signatureProjects().map((p) => <ProjectCard key={p.slug} p={p} />)}
           </div>

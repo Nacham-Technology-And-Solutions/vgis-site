@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { sendEnquiry, type ContactState } from "@/lib/contact-action";
+import { issueFormToken, sendEnquiry, type ContactState } from "@/lib/contact-action";
 import { services } from "@/content/services";
 import { getAttribution, trackLead } from "@/lib/attribution";
 
@@ -17,6 +17,11 @@ export function ContactForm({ offer, defaultService = "", submitLabel = "Send br
   const [state, action, pending] = useActionState<ContactState, FormData>(sendEnquiry, { status: "idle" });
   const [attribution, setAttribution] = useState("{}");
   const [fileError, setFileError] = useState("");
+  // Spam guard: a server-signed load time, checked on submit (see src/lib/form-token.ts).
+  const [formToken, setFormToken] = useState("");
+  useEffect(() => {
+    issueFormToken().then(setFormToken).catch(() => {});
+  }, []);
   useEffect(() => {
     const read = () => setAttribution(JSON.stringify(getAttribution()));
     read();
@@ -91,6 +96,7 @@ export function ContactForm({ offer, defaultService = "", submitLabel = "Send br
       </label>
       <input type="hidden" name="offer" value={offer ?? ""} />
       <input type="hidden" name="attribution" value={attribution} />
+      <input type="hidden" name="form_token" value={formToken} />
       {/* Honeypot */}
       <div aria-hidden="true" className="absolute -left-[9999px]">
         <label>Website<input name="company_website" tabIndex={-1} autoComplete="off" /></label>

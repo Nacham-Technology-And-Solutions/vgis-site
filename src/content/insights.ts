@@ -3,7 +3,7 @@
  * - Source material: the 80-reasons knowledge base (src/content/knowledge/80-reasons.ts) and the company profile.
  * - No invented statistics, client names or quotes.
  * - Every post links to its service page and ends with a WhatsApp/contact call to action.
- * - Images are placeholders from src/content/portfolio.ts until real work is supplied.
+ * - Images are real VGIS work from src/content/portfolio.ts. A post with no real image has none (never a sample).
  *
  * `keyPoints` are reason numbers rendered verbatim from the knowledge base.
  */
@@ -16,7 +16,8 @@ export type Insight = {
   date: string; // ISO
   service: string; // primary service slug
   related?: string[]; // other service slugs
-  image: string; // portfolio item id
+  /** Portfolio item id of real VGIS work. Leave out rather than use a sample. */
+  image?: string;
   readingMinutes: number;
   intro: string;
   sections: InsightSection[];
@@ -73,7 +74,7 @@ export const insights: Insight[] = [
     slug: "sell-off-plan-with-3d-renders",
     title: "How 3D renders help developers sell off-plan",
     description:
-      "Off-plan buyers cannot visit a building that does not exist yet. How photorealistic renders and walkthroughs let developers market, pre-sell and attract investors before completion.",
+      "Off-plan buyers cannot visit a building that is not built. How photorealistic renders and walkthroughs help developers market, pre-sell and attract investors.",
     date: "2026-11-13",
     service: "architectural-visualization",
     related: ["cinematic-walkthroughs", "brand-identity"],
@@ -191,7 +192,6 @@ export const insights: Insight[] = [
     date: "2026-11-13",
     service: "product-visualization",
     related: ["product-adverts", "graphic-design"],
-    image: "product-footwear-1",
     readingMinutes: 4,
     intro:
       "Traditional product photography needs a finished product, a studio and a reshoot every time a colour or finish changes. 3D product visualisation needs none of them. From CAD files, technical drawings or reference photos, a product can be modelled once and rendered in any finish, from any angle, before it leaves the factory.",
@@ -315,7 +315,7 @@ export const insightsForService = (slug: string) => insights.filter((p) => p.ser
 import { anyPortfolioItem as _anyItem } from "./portfolio";
 import { services as _services } from "./services";
 for (const p of insights) {
-  if (!!!_anyItem(p.image)) throw new Error(`Insight "${p.slug}": unknown image id "${p.image}"`);
+  if (p.image && !_anyItem(p.image)) throw new Error(`Insight "${p.slug}": unknown image id "${p.image}"`);
   for (const s of [p.service, ...(p.related ?? [])])
     if (!_services.some((x) => x.slug === s)) throw new Error(`Insight "${p.slug}": unknown service "${s}"`);
 }

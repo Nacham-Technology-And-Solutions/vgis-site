@@ -6,15 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { ZoomButton } from "./Lightbox";
 import { AI_LABEL, categories, type PortfolioCategory, type PortfolioItem } from "@/content/portfolio";
 
-/** "Sample" marker shown on every placeholder, so samples are never mistaken for client work. */
-export function SampleBadge({ className = "" }: { className?: string }) {
-  return (
-    <span className={`pointer-events-none bg-ink px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-paper ${className}`}>
-      Sample
-    </span>
-  );
-}
-
 function PlayIcon() {
   return (
     <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper/90 text-ink shadow-lg transition-transform group-hover:scale-110" aria-hidden="true">
@@ -113,11 +104,14 @@ export function PortfolioTile({ item, sizes = "(min-width: 1024px) 33vw, (min-wi
                 <PlayIcon />
               </button>
             )}
-            {item.href && !v && <Link href={item.href} className="absolute inset-0" aria-label={`View ${item.title}`} />}
+            {item.href && !v && (
+              <Link href={item.href} className="absolute inset-0">
+                <span className="sr-only">View the {item.title} project</span>
+              </Link>
+            )}
             {!v && !item.ground && (
               <ZoomButton {...item.image} className="absolute right-3 top-3 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100" />
             )}
-            {item.placeholder && <SampleBadge className="absolute left-3 top-3" />}
             {v && !playable && (
               <span className="absolute bottom-3 right-3 bg-paper/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">Video placeholder</span>
             )}
@@ -206,65 +200,5 @@ export function FeaturedGrid({ items, mobileLimit = 4 }: { items: PortfolioItem[
       </div>
       <Link href="/work" className="mt-8 inline-block font-semibold link-underline">See all work →</Link>
     </>
-  );
-}
-
-/** Drawing → 3D model → render comparison. Placeholder images until real project passes are supplied. */
-export function BeforeAfterSlider({
-  stages,
-  width,
-  height,
-  placeholder,
-}: {
-  stages: { label: string; src: string }[];
-  width: number;
-  height: number;
-  placeholder?: boolean;
-}) {
-  const [t, setT] = useState(100);
-  const segs = stages.length - 1;
-  const opacity = (i: number) => (i === 0 ? 1 : Math.min(1, Math.max(0, (t / 100) * segs - (i - 1))));
-  const active = Math.min(segs, Math.round((t / 100) * segs));
-
-  return (
-    <figure>
-      <div className="relative overflow-hidden bg-ink" style={{ aspectRatio: `${width} / ${height}` }}>
-        {stages.map((s, i) => (
-          <Image
-            key={s.src}
-            src={s.src}
-            alt={`${s.label} stage`}
-            fill
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover"
-            style={{ opacity: opacity(i) }}
-          />
-        ))}
-        <span className="absolute bottom-3 left-3 bg-ink px-3 py-1.5 font-display text-xl tracking-wide text-paper">{stages[active].label}</span>
-        {placeholder && <SampleBadge className="absolute left-3 top-3" />}
-      </div>
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={t}
-        onChange={(e) => setT(Number(e.target.value))}
-        aria-label="Slide from drawing to 3D model to final render"
-        className="mt-4 w-full accent-[#FF6600]"
-      />
-      <div className="mt-2 flex justify-between gap-2">
-        {stages.map((s, i) => (
-          <button
-            key={s.label}
-            type="button"
-            onClick={() => setT((i / segs) * 100)}
-            aria-pressed={active === i}
-            className={`text-sm font-semibold ${active === i ? "link-underline" : "opacity-60 hover:opacity-100"}`}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-    </figure>
   );
 }

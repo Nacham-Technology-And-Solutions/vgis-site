@@ -47,7 +47,6 @@ export function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-ink-muted">
               <li><WhatsAppLink className="hover:text-paper">WhatsApp {whatsapp.display}</WhatsAppLink></li>
               <li><a className="hover:text-paper" href={`mailto:${company.emails.primary}`}>{company.emails.primary}</a></li>
-              <li><a className="hover:text-paper" href={`mailto:${company.emails.secondary}`}>{company.emails.secondary}</a></li>
               {company.phones.map((p) => (
                 <li key={p.e164}><a className="hover:text-paper" href={`tel:${p.e164}`}>{p.display}</a></li>
               ))}
