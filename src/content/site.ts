@@ -117,12 +117,15 @@ export const whatsapp = {
   )}`,
 };
 
+/**
+ * The @3dvgis social profiles, for schema sameAs (Organization and both offices). Profiles only: the Behance link is a
+ * single gallery post, not a profile, so it stays a visible link and is left out of sameAs.
+ */
 export const sameAs = [
   company.social.instagram,
   company.social.facebook,
   company.social.youtube,
   company.social.linkedin,
-  company.social.behance,
   company.social.tiktok,
   company.social.x,
 ];

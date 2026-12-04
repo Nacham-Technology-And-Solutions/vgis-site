@@ -1,7 +1,7 @@
 import { disciplineOrder, disciplines, servicesBy } from "@/content/services";
 import { CtaBand, PageHero, SectionHead, ServiceCard } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
-import { graph, serviceListSchema, webPageSchema } from "@/lib/schema";
+import { allServiceSchemas, graph, serviceListSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 const description =
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({ title: "3D Visualisation, XR & Branding S
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={graph(webPageSchema({ path: "/services", name: "VGIS services", description, type: "CollectionPage" }), serviceListSchema())} />
+      <JsonLd data={graph(webPageSchema({ path: "/services", name: "VGIS services", description, type: "CollectionPage" }), serviceListSchema(), ...allServiceSchemas())} />
       <PageHero
         eyebrow="Services"
         title="Every service a project needs to be seen, experienced and sold."

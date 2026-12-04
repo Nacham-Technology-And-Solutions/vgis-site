@@ -31,7 +31,7 @@ function newest(sources) {
   for (const s of sources) {
     const d =
       typeof s === "string"
-        ? existsSync(s) ? git("log", "-1", "--format=%aI", "--", s) : ""
+        ? existsSync(s) ? git("log", "-1", "--format=%aI", "--", `:(literal)${s}`) : ""
         : git("log", "-1", "--format=%aI", "-s", "-L", `${s.start},${s.end}:${s.file}`).split("\n")[0];
     if (d && d > best) best = d;
   }
@@ -84,7 +84,7 @@ const set = (route, sources) => {
 };
 
 // Hub and static pages: the route file plus the content it is built from.
-set("/", ["src/app/(site)/page.tsx", "src/content/site.ts", "src/content/faqs.ts", "src/components/Hero.tsx"]);
+set("/", ["src/app/(site)/page.tsx", "src/content/site.ts", "src/content/faqs.ts", "src/components/Hero.tsx", "src/content/testimonials.ts"]);
 set("/services", [page("services"), "src/content/services.ts"]);
 set("/work", [page("work"), "src/content/projects.ts", "src/content/portfolio.ts", "src/content/work.generated.ts"]);
 set("/process", [page("process"), "src/content/process.ts"]);
@@ -110,6 +110,9 @@ for (const slug of projectSlugs) {
     ...(brandsByProject[slug] ?? []),
     ...(manifest[folder] ?? []),
     `public/work/${folder}`,
+    // The shared project template: a change to it changes every project page.
+    "src/app/(site)/work/[slug]/page.tsx",
+    "src/components/CaseStudy.tsx",
   ]);
 }
 

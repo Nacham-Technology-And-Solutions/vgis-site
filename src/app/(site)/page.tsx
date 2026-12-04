@@ -8,6 +8,8 @@ import { featuredWork } from "@/content/portfolio";
 import { AnswerBox, CtaBand, DesignedProjectFigure, FaqList, ProjectCard, SectionHead } from "@/components/blocks";
 import { FeaturedGrid } from "@/components/portfolio";
 import { Hero } from "@/components/Hero";
+import { Testimonials } from "@/components/Testimonials";
+import { testimonials } from "@/content/testimonials";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, graph, serviceListSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -119,10 +121,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* What clients say: real, approved quotes only (testimonials.ts). Hidden while there are none. */}
+      <Testimonials num="04" />
+
       {/* FAQ: 3 on mobile, 6 on desktop */}
       <section className="border-t border-line">
         <div className="wrap py-16 sm:py-24">
-          <SectionHead num="04" eyebrow="Questions" title="Frequently asked" />
+          <SectionHead num={testimonials.length ? "05" : "04"} eyebrow="Questions" title="Frequently asked" />
           <div className="mt-10 md:ml-[120px]">
             <FaqList faqs={homeFaqs} mobileLimit={3} />
             <Link href="/faq" className="mt-8 inline-block font-semibold link-underline">All questions →</Link>

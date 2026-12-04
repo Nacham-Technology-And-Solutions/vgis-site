@@ -6,7 +6,7 @@ import { company } from "@/content/site";
 import { CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/blocks";
 import { PortfolioGrid } from "@/components/portfolio";
 import { JsonLd } from "@/components/JsonLd";
-import { graph, projectSchema, webPageSchema } from "@/lib/schema";
+import { graph, projectSchema, webPageSchema, youtubeVideoSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 const description =
@@ -20,7 +20,14 @@ export default function WorkPage() {
   const textOnly = projects.filter((p) => !p.images.length && !p.signature && !brandForProject(p.slug));
   return (
     <>
-      <JsonLd data={graph(webPageSchema({ path: "/work", name: "VGIS work", description, type: "CollectionPage" }), ...projects.map(projectSchema))} />
+      <JsonLd
+        data={graph(
+          webPageSchema({ path: "/work", name: "VGIS work", description, type: "CollectionPage" }),
+          ...projects.map(projectSchema),
+          // Every film in the portfolio grid (walkthroughs and AI video productions), with its real YouTube date.
+          ...portfolio.flatMap((i) => (i.video?.youtubeId ? [youtubeVideoSchema(i.video.youtubeId, { description: `${i.title}, by VGIS®.` })] : [])),
+        )}
+      />
       <PageHero
         eyebrow="Work"
         title="Work that shows every side of VGIS."

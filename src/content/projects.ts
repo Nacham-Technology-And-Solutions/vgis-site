@@ -31,7 +31,20 @@ export type Project = {
   /** Partner credit line, e.g. Justking Solutions. */
   credit?: string;
   /** Self-hosted videos featured on the project page (e.g. the Skyframe XR VR demo built on this project). */
-  videos?: { mp4: string; poster?: string; title: string; href?: string; /** 16:9 video (default is 9:16 portrait). */ landscape?: boolean; /** Shown under the video, e.g. "January 2020". */ date?: string }[];
+  videos?: {
+    mp4: string;
+    poster: string;
+    title: string;
+    href?: string;
+    /** 16:9 video (default is 9:16 portrait). */
+    landscape?: boolean;
+    /** Shown under the video, e.g. "January 2020". */
+    date?: string;
+    /** When the video was first published (ISO 8601), for the VideoObject markup. */
+    uploadDate: string;
+    /** ISO 8601 duration. */
+    duration: string;
+  }[];
 };
 
 const curated: Project[] = [
@@ -107,6 +120,9 @@ const curated: Project[] = [
         title: "Interactive walkthrough: the estate",
         landscape: true,
         date: "January 2020",
+        // First published on Behance on 17 Jan 2020 (owner, 14 Nov 2026, commit 65bcc6b).
+        uploadDate: "2020-01-17",
+        duration: "PT2M0S",
       },
       {
         mp4: "/work/cedarwood-city/walkthrough/house-walkthrough.mp4",
@@ -114,6 +130,8 @@ const curated: Project[] = [
         title: "Interactive walkthrough: inside a house",
         landscape: true,
         date: "January 2020",
+        uploadDate: "2020-01-17",
+        duration: "PT2M23S",
       },
     ],
   },
@@ -226,11 +244,12 @@ function attach(p: Project, m: ManifestProject): Project {
     credit: m.credit ?? p.credit,
     location: p.location ?? m.location ?? undefined,
     videos: m.videos.length
-      ? m.videos.map((mp4) =>
-          mp4.includes("/skyframe/")
-            ? { mp4, poster: "/skyframe/walkthrough-poster.jpg", title: "Skyframe XR VR demo, built on this project", href: "/skyframe-xr" }
-            : { mp4, title: "Project video" },
-        )
+      ? m.videos.map((mp4) => {
+          // First published on the site on 13 Nov 2026 (git). A new manifest video needs its own poster and date here.
+          if (mp4.includes("/skyframe/"))
+            return { mp4, poster: "/skyframe/walkthrough-poster.jpg", title: "Skyframe XR VR demo, built on this project", href: "/skyframe-xr", uploadDate: "2026-11-13", duration: "PT46S" };
+          throw new Error(`Video ${mp4} (${m.name}) needs a poster, title and upload date in projects.ts`);
+        })
       : p.videos,
     client: p.client ?? (m.client && m.client !== m.name ? { name: m.client, ...(m.contact ? { contact: m.contact } : {}) } : undefined),
   };

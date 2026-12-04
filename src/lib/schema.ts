@@ -2,6 +2,7 @@ import { SITE_URL, company, sameAs } from "@/content/site";
 import { leadership } from "@/content/team";
 import { serviceHref, services, type Faq, type Service } from "@/content/services";
 import type { Project } from "@/content/projects";
+import { filmEmbedUrl, filmThumb, filmWatchUrl, getFilm } from "@/content/films";
 
 /** Stable @id values let every page reference the same entities (entity consistency for search/AI). */
 export const ids = {
@@ -26,7 +27,7 @@ export function organizationSchema() {
     "@id": ids.org,
     name: company.shortName,
     legalName: company.legalName,
-    alternateName: ["Visual Graphics Illustration Services", "VG3DS", "Visual Graphics 3D Services", "3D VGIS"],
+    alternateName,
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/vgis-logo.png`, width: 490, height: 640 },
     image: `${SITE_URL}/opengraph-image`,
@@ -62,18 +63,29 @@ export function organizationSchema() {
   };
 }
 
-/** Each office as a local business, for local search (e.g. "3D visualisation Abuja"). */
+/** Names the company is also known by (Organization and both offices). */
+const alternateName = ["Visual Graphics Illustration Services", "VG3DS", "Visual Graphics 3D Services", "3D VGIS"];
+
+/**
+ * Each office as a local business (ProfessionalService is a schema.org LocalBusiness type), for local search such as
+ * "3D visualisation Abuja". Offices are Abuja and Bida only; Lagos is served, not an office.
+ */
 export function officeSchemas() {
   return company.offices.map((o) => ({
     "@type": "ProfessionalService",
     "@id": ids.office(o.id),
     name: `${company.shortName}®, ${o.name}`,
+    legalName: company.legalName,
+    alternateName,
+    description: `${company.legalName}: ${company.natureOfBusiness.toLowerCase()}. ${o.name}, ${o.addressLocality}. ${company.serving}.`,
     parentOrganization: { "@id": ids.org },
+    sameAs,
     url: SITE_URL,
     image: `${SITE_URL}/brand/vgis-logo.png`,
     telephone: company.phones[0].e164,
     email: company.emails.primary,
     address: postal(o),
+    areaServed: company.areaServed.map((name) => ({ "@type": "Country", name })),
     priceRange: "₦₦₦",
   }));
 }
@@ -124,6 +136,9 @@ export function serviceSchema(s: Service) {
   };
 }
 
+/** Every service as its own Service node (the /services hub), linked from the list by @id. */
+export const allServiceSchemas = () => services.map(serviceSchema);
+
 export function serviceListSchema() {
   return {
     "@type": "ItemList",
@@ -133,11 +148,60 @@ export function serviceListSchema() {
       position: i + 1,
       url: `${SITE_URL}${serviceHref(s)}`,
       name: s.name,
+      item: { "@id": `${SITE_URL}${serviceHref(s)}#service` },
     })),
   };
 }
 
+type ProjectVideo = NonNullable<Project["videos"]>[number];
+const filmId = (p: Project, key: string) => `${SITE_URL}/work/${p.slug}#film-${key.replace(/[^A-Za-z0-9_-]/g, "")}`;
+const videoKey = (v: ProjectVideo) => v.mp4.split("/").pop()!.replace(/\.mp4$/, "");
+
+/** A YouTube film as a VideoObject, with its real title, upload date, length and thumbnail (films.ts). */
+export function youtubeVideoSchema(id: string, opts: { "@id"?: string; description: string; about?: object }) {
+  const f = getFilm(id);
+  return {
+    "@type": "VideoObject",
+    ...(opts["@id"] ? { "@id": opts["@id"] } : {}),
+    name: f.title,
+    description: opts.description,
+    thumbnailUrl: filmThumb(f),
+    uploadDate: f.uploadDate,
+    duration: f.duration,
+    embedUrl: filmEmbedUrl(id),
+    url: filmWatchUrl(id),
+    publisher: { "@id": ids.org },
+    ...(opts.about ? { about: opts.about } : {}),
+  };
+}
+
+/** A self-hosted video (MP4 on 3dvgis.com) as a VideoObject. */
+export function selfHostedVideoSchema(v: ProjectVideo, opts: { "@id"?: string; description: string; about?: object }) {
+  return {
+    "@type": "VideoObject",
+    ...(opts["@id"] ? { "@id": opts["@id"] } : {}),
+    name: v.title,
+    description: opts.description,
+    thumbnailUrl: `${SITE_URL}${v.poster}`,
+    uploadDate: v.uploadDate,
+    duration: v.duration,
+    contentUrl: `${SITE_URL}${v.mp4}`,
+    publisher: { "@id": ids.org },
+    ...(opts.about ? { about: opts.about } : {}),
+  };
+}
+
+/** Every film on a project page: its YouTube films, then its self-hosted videos. */
+export function projectVideoSchemas(p: Project) {
+  const about = { "@id": `${SITE_URL}/work/${p.slug}#work` };
+  return [
+    ...(p.youtubeIds ?? []).map((id) => youtubeVideoSchema(id, { "@id": filmId(p, id), description: `${getFilm(id).title}: ${p.name}, ${p.category.toLowerCase()} by VGIS®.`, about })),
+    ...(p.videos ?? []).map((v) => selfHostedVideoSchema(v, { "@id": filmId(p, videoKey(v)), description: `${v.title}: ${p.name}, by VGIS®.`, about })),
+  ];
+}
+
 export function projectSchema(p: Project) {
+  const videos = [...(p.youtubeIds ?? []).map((id) => filmId(p, id)), ...(p.videos ?? []).map((v) => filmId(p, videoKey(v)))];
   return {
     "@type": "CreativeWork",
     "@id": `${SITE_URL}/work/${p.slug}#work`,
@@ -151,10 +215,13 @@ export function projectSchema(p: Project) {
     url: `${SITE_URL}/work/${p.slug}`,
     creator: { "@id": ids.org },
     ...(p.images[0] ? { image: `${SITE_URL}${p.images[0].src}` } : {}),
+    ...(videos.length ? { video: videos.map((id) => ({ "@id": id })) } : {}),
   };
 }
 
+/** FAQPage, only for a page that shows these questions and answers. Returns nothing for an empty list. */
 export function faqSchema(faqs: Faq[]) {
+  if (!faqs.length) return undefined;
   return {
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -191,4 +258,4 @@ export function webPageSchema(opts: { path: string; name: string; description: s
 }
 
 /** Wraps nodes into one @graph document. */
-export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
+export const graph = (...nodes: (object | undefined)[]) => ({ "@context": "https://schema.org", "@graph": nodes.filter((n) => n !== undefined) });

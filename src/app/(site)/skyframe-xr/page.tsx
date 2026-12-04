@@ -9,6 +9,7 @@ import { AnswerBox, Breadcrumbs, FaqList } from "@/components/blocks";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/WhatsApp";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, graph, serviceSchema, webPageSchema } from "@/lib/schema";
+import { SITE_URL } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 /**
@@ -51,6 +52,17 @@ export default function SkyframePage() {
           webPageSchema({ path, name: "Skyframe XR by VGIS", description }),
           { ...serviceSchema(s), brand: { "@type": "Brand", name: x.name, slogan: x.tagline, logo: `https://3dvgis.com${LOGO_BLACK.src}` } },
           faqSchema(x.faqs),
+          video?.mp4 ? {
+            "@type": "VideoObject",
+            name: "Skyframe XR VR walkthrough demo",
+            description: "A client walks through a VGIS project in VR with Skyframe XR while colleagues watch on a wall screen.",
+            thumbnailUrl: `${SITE_URL}${video.poster ?? "/skyframe/walkthrough-poster.jpg"}`,
+            // First published on the site on 13 Nov 2026 (git); 46 seconds.
+            uploadDate: "2026-11-13",
+            duration: "PT46S",
+            contentUrl: `${SITE_URL}${video.mp4}`,
+            publisher: { "@id": `${SITE_URL}/#organization` },
+          } : undefined,
         )}
       />
 
