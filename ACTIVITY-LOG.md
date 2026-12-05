@@ -2,6 +2,10 @@
 
 Newest first. Times are WAT (UTC+1). Earlier history is in `git log`.
 
+## 5 Dec 2026: UTM tags on outbound project links (MSI-Claude)
+
+Branch `claude/outbound-utm`, from production. Every link from a project page to the client's or product's own website now carries `utm_source=3dvgis.com`, `utm_medium=referral`, `utm_campaign=portfolio` and `utm_content=<project slug>`, via `withUtm()` in `src/lib/utm.ts`. It covers White Avenue (White Avenue, Cedarwood City, Colour Code), Gethsemane, Bliss Mental Health Clinic, the Saint Lucia consulate and Nâcham. The Client link no longer uses `noreferrer`. JSON-LD URLs are unchanged. Not deployed: waiting on the owner's OK.
+
 ## 4 Dec 2026: 3dvgis.com audit fixes, Round 2 (MSI-Claude)
 
 Branch `claude/seo-round-2`.
