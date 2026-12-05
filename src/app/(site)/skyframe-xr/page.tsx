@@ -34,6 +34,15 @@ export const metadata: Metadata = {
 const LOGO_WHITE = { src: "/skyframe/brand/skyframe-xr-horizontal-white.png", width: 802, height: 172 };
 const LOGO_BLACK = { src: "/skyframe/brand/skyframe-xr-horizontal-black.png", width: 802, height: 172 };
 
+/** The product's own website, skyframexr.com (UTM-tagged so its analytics credit 3dvgis.com). */
+function SiteLink() {
+  return (
+    <a href={withUtm(company.skyframeUrl, "skyframe-xr")} target="_blank" rel="noopener" className="btn btn-ghost">
+      <span>Visit {company.skyframeUrl.replace(/^https?:\/\//, "")} ↗</span>
+    </a>
+  );
+}
+
 function Wa({ label = "Book a demo on WhatsApp" }: { label?: string }) {
   return (
     <WhatsAppLink offerSlug="skyframe-xr" message="Hello, I'd like to book a Skyframe XR demo for my project." className="btn btn-primary">
@@ -84,12 +93,8 @@ export default function SkyframePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Wa />
               <a href={`mailto:${x.email}?subject=${encodeURIComponent("Skyframe XR demo")}`} className="btn btn-ghost"><span>Email {x.email}</span></a>
+              <SiteLink />
             </div>
-            <p className="mt-5 text-sm">
-              <a href={withUtm(company.skyframeUrl, "skyframe-xr")} target="_blank" rel="noopener" className="font-semibold link-underline">
-                Visit {company.skyframeUrl.replace(/^https?:\/\//, "")} ↗
-              </a>
-            </p>
           </div>
           <div className={`relative overflow-hidden rounded-2xl bg-ink ${video?.mp4 ? "mx-auto aspect-[9/16] w-full max-w-[340px]" : "aspect-square"}`}>
             {video?.mp4 ? (
@@ -238,6 +243,7 @@ export default function SkyframePage() {
           <div className="flex flex-wrap gap-3">
             <Wa />
             <a href={`mailto:${x.email}?subject=${encodeURIComponent("Skyframe XR demo")}`} className="btn btn-ghost"><span>Email {x.email}</span></a>
+            <SiteLink />
           </div>
         </div>
       </section>
