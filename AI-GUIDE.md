@@ -32,6 +32,7 @@ The VGIS® website (Visual Graphics Illustration Services Limited), built with N
 - **Testimonials** (`src/content/testimonials.ts`): real, approved quotes only, word for word, each with its source. The home "What clients say" section and the project-page client quote render nothing while the list is empty. No Review markup.
 - **Films** (`src/content/films.ts`): every embedded YouTube film needs its record (real title, upload date, length from YouTube). The build fails without one. Self-hosted videos in `projects.ts` need a poster, an `uploadDate` and a `duration`.
 - **Project pages** all use one template (`src/components/CaseStudy.tsx`): brief, approach, deliverables, result, client quote (only if real), then next. Written case studies (`case-studies.ts`) add stages; the rest are built from the project's own data. Don't add claims the data doesn't hold.
+- **Outbound UTM tags:** links to a client's or product's own website (the project page "Client" link, the brand board "Visit �" link) go through `withUtm()` (`src/lib/utm.ts`): `utm_source=3dvgis.com&utm_medium=referral&utm_campaign=portfolio&utm_content=<project slug>`. JSON-LD keeps the clean URL. New outbound project links must use it.
 - **Share cards:** every project gets a 1200×630 card at `/share/work/<slug>` (its lead render, or the brand logo).
 - **Sitemap dates:** `npm run lastmod` writes `src/content/lastmod.generated.ts` from git history (each page's own content block). Run it after committing content changes, then commit the generated file.
 

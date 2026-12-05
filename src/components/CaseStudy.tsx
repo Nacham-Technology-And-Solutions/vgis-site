@@ -12,6 +12,7 @@ import { BrandBoards } from "./BrandBoards";
 import { YouTubeFilm } from "./Film";
 import { ClientQuote } from "./Testimonials";
 import { Zoomable } from "./Lightbox";
+import { withUtm } from "@/lib/utm";
 
 type Img = Project["images"][number];
 
@@ -133,7 +134,7 @@ export function ProjectStudyView({ p }: { p: Project }) {
     facts.push([
       "Client",
       <>
-        {p.client.url ? <a href={p.client.url} target="_blank" rel="noopener noreferrer" className="link-underline">{p.client.name}</a> : p.client.name}
+        {p.client.url ? <a href={withUtm(p.client.url, p.slug)} target="_blank" rel="noopener" className="link-underline">{p.client.name}</a> : p.client.name}
         {p.client.contact && <span className="block text-sm text-ink-muted">Contact: {p.client.contact}</span>}
       </>,
     ]);

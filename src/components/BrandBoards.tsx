@@ -3,6 +3,7 @@ import { Zoomable } from "./Lightbox";
 import Link from "next/link";
 import { Barlow_Condensed, DM_Sans, EB_Garamond, Inter, Inter_Tight, Instrument_Serif, Montserrat, Plus_Jakarta_Sans, Poppins, Roboto_Slab, Rubik } from "next/font/google";
 import type { BrandCase, BrandFont } from "@/content/brands";
+import { withUtm } from "@/lib/utm";
 
 const jakarta = Plus_Jakarta_Sans({ weight: ["800"], subsets: ["latin"], variable: "--font-brand-jakarta", display: "swap", adjustFontFallback: false });
 const montserrat = Montserrat({ weight: ["800"], subsets: ["latin"], variable: "--font-brand-montserrat", display: "swap", adjustFontFallback: false });
@@ -102,7 +103,7 @@ function BrandBoard({ b, linkProject }: { b: BrandCase; linkProject: boolean }) 
 
         {b.website && (
           <p className="mt-5 text-sm">
-            <a href={b.website} target="_blank" rel="noopener" className="font-semibold link-underline">
+            <a href={withUtm(b.website, b.project ?? b.slug)} target="_blank" rel="noopener" className="font-semibold link-underline">
               Visit {b.website.replace(/^https?:\/\/(www\.)?/, "")} ↗
             </a>
           </p>
