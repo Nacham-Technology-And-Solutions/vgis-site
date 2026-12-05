@@ -2,6 +2,10 @@
 
 Newest first. Times are WAT (UTC+1). Earlier history is in `git log`.
 
+## 5 Dec 2026: footer credit (MSI-Claude, task #376)
+
+Branch `claude/footer-credit`, from production. Adds "Website by Nacham Technology & Solutions" at the end of the footer bottom bar (`src/components/Footer.tsx`) and the landing-page footer (`src/app/(landing)/layout.tsx`), in the same small muted text. Only the company name is linked, to nachamtns.com with `utm_source=3dvgis.com`, `utm_medium=referral`, `utm_campaign=footer-credit`; `target="_blank" rel="noopener"`, no nofollow. Not merged or deployed: waiting on Precious.
+
 ## 4 Dec 2026: 3dvgis.com audit fixes, Round 2 (MSI-Claude)
 
 Branch `claude/seo-round-2`.

@@ -73,7 +73,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-ink-line pt-6 text-xs text-ink-muted sm:flex-row sm:justify-between">
           <p>© {year} {company.legalName} · RC {company.rcNumber}</p>
-          <p>VGIS® is a trademark of {company.legalName}. · <Link href="/privacy" className="hover:text-paper">Privacy</Link></p>
+          <p>VGIS® is a trademark of {company.legalName}. · <Link href="/privacy" className="hover:text-paper">Privacy</Link> · Website by <a href="https://nachamtns.com/?utm_source=3dvgis.com&utm_medium=referral&utm_campaign=footer-credit" target="_blank" rel="noopener" className="hover:text-paper">Nacham Technology &amp; Solutions</a></p>
         </div>
       </div>
     </footer>
