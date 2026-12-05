@@ -23,6 +23,8 @@ The VGIS® website (Visual Graphics Illustration Services Limited), built with N
 - Don't change prices, client names or the brand. Use the official logo unaltered. Leave Google Business Profile alone.
 - Anything risky, costly or hard to undo (production deploys included) needs the owner's OK first.
 
+- **Footer credit:** the footer bottom bar (and the landing-page footer) ends with "Website by Nacham Technology & Solutions", linking only the company name to `https://nachamtns.com/?utm_source=3dvgis.com&utm_medium=referral&utm_campaign=footer-credit` (`target="_blank" rel="noopener"`, no nofollow). Spelled "Nacham", no circumflex. Keep it small and muted (task #376, 5 Dec 2026; merged to production on 5 Dec).
+
 ## Guard rails in code
 
 - `pageMetadata()` (`src/lib/seo.ts`) **fails the build** if a meta description is over 160 characters. Use `fitDescription()` to join whole sentences without cutting one in half.

@@ -41,6 +41,12 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
             <a href={`mailto:${company.emails.primary}`} className="hover:text-paper">{company.emails.primary}</a>
             <WhatsAppLink className="hover:text-paper">WhatsApp {whatsapp.display}</WhatsAppLink>
             <Link href="/privacy" className="hover:text-paper">Privacy</Link>
+            <span>
+              Website by{" "}
+              <a href="https://nachamtns.com/?utm_source=3dvgis.com&utm_medium=referral&utm_campaign=footer-credit" target="_blank" rel="noopener" className="hover:text-paper">
+                Nacham Technology &amp; Solutions
+              </a>
+            </span>
           </p>
         </div>
       </footer>

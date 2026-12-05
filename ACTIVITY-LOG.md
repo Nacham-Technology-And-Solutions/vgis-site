@@ -2,6 +2,10 @@
 
 Newest first. Times are WAT (UTC+1). Earlier history is in `git log`.
 
+## 5 Dec 2026: footer credit (MSI-Claude, task #376)
+
+Branch `claude/footer-credit`, from production. Adds "Website by Nacham Technology & Solutions" at the end of the footer bottom bar (`src/components/Footer.tsx`) and the landing-page footer (`src/app/(landing)/layout.tsx`), in the same small muted text. Only the company name is linked, to nachamtns.com with `utm_source=3dvgis.com`, `utm_medium=referral`, `utm_campaign=footer-credit`; `target="_blank" rel="noopener"`, no nofollow. Merged to production on the owner's "Merge all" (5 Dec).
+
 ## 5 Dec 2026: UTM tags on outbound project links (MSI-Claude)
 
 Branch `claude/outbound-utm`, from production. Every link from a project page to the client's or product's own website now carries `utm_source=3dvgis.com`, `utm_medium=referral`, `utm_campaign=portfolio` and `utm_content=<project slug>`, via `withUtm()` in `src/lib/utm.ts`. It covers White Avenue (White Avenue, Cedarwood City, Colour Code), Gethsemane, Bliss Mental Health Clinic, the Saint Lucia consulate, Nâcham, ComfortEdu (comfortedu.com, newly linked) and Skyframe XR (skyframexr.com, its own site now, a "Visit skyframexr.com ↗" button beside the demo and email buttons at the top and bottom of the Skyframe XR page, and on its brand board). Gethsemane now links to gethsemaneglobal.org instead of app.gethsemaneglobal.org. The Client link no longer uses `noreferrer`. JSON-LD URLs are unchanged. **Deployed** to production on 5 Dec after the owner said yes (fast-forward of `claude/relaxed-ptolemy-xxos0x` to 298e9e9). Live check: every outbound project link on /skyframe-xr, /services/brand-identity and the project pages carries the tags; no app.gethsemaneglobal.org or skyframexr.3dvgis.com links remain.
