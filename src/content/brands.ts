@@ -144,7 +144,7 @@ export const brandCases: BrandCase[] = [
   },
   {
     slug: "gethsemane",
-    website: "https://app.gethsemaneglobal.org",
+    website: "https://gethsemaneglobal.org",
     project: "gethsemane",
     name: "Gethsemane Global",
     sector: "Ministry and education",
@@ -238,6 +238,7 @@ export const brandCases: BrandCase[] = [
   },
   {
     slug: "comfortedu",
+    website: "https://comfortedu.com",
     name: "ComfortEdu",
     sector: "School management software",
     tagline: "Run your school with peace of mind.",
@@ -290,6 +291,7 @@ export const brandCases: BrandCase[] = [
   },
   {
     slug: "skyframe-xr",
+    website: "https://skyframexr.com",
     name: "Skyframe XR",
     sector: "Real estate technology",
     tagline: "Walk Through Tomorrow, Today.",

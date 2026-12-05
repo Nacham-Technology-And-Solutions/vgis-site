@@ -9,7 +9,8 @@ import { AnswerBox, Breadcrumbs, FaqList } from "@/components/blocks";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/WhatsApp";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, graph, serviceSchema, webPageSchema } from "@/lib/schema";
-import { SITE_URL } from "@/content/site";
+import { SITE_URL, company } from "@/content/site";
+import { withUtm } from "@/lib/utm";
 import { pageMetadata } from "@/lib/seo";
 
 /**
@@ -84,6 +85,11 @@ export default function SkyframePage() {
               <Wa />
               <a href={`mailto:${x.email}?subject=${encodeURIComponent("Skyframe XR demo")}`} className="btn btn-ghost"><span>Email {x.email}</span></a>
             </div>
+            <p className="mt-5 text-sm">
+              <a href={withUtm(company.skyframeUrl, "skyframe-xr")} target="_blank" rel="noopener" className="font-semibold link-underline">
+                Visit {company.skyframeUrl.replace(/^https?:\/\//, "")} ↗
+              </a>
+            </p>
           </div>
           <div className={`relative overflow-hidden rounded-2xl bg-ink ${video?.mp4 ? "mx-auto aspect-[9/16] w-full max-w-[340px]" : "aspect-square"}`}>
             {video?.mp4 ? (

@@ -81,7 +81,7 @@ export const company = {
     { label: "Company profile", url: "https://www.behance.net/gallery/90846595/Company-Profile" },
     { label: "Graphic design portfolio", url: "https://www.behance.net/gallery/229036837/Graphics-Design-Portfolio" },
   ],
-  skyframeUrl: "https://skyframexr.3dvgis.com",
+  skyframeUrl: "https://skyframexr.com",
   story: [
     "VGIS was founded as VG3DS (Visual Graphics 3D Services), with a focus on structural rendering and high-end 3D architectural visualisation.",
     "As client needs grew, the company became Visual Graphics Illustration Services Limited (VGIS) and added 2D design, brand identity and motion graphics, so it could offer one complete visual ecosystem.",
