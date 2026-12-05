@@ -43,6 +43,8 @@ The VGIS® website (Visual Graphics Illustration Services Limited), built with N
 - **Round 1 (quick fixes):** branch `claude/seo-round-1`, live on production since 4 Dec 2026 at 15:47 WAT (commit ba65504). Verified live, including the honeypot.
 - **Round 2 (structure: JSON-LD, server-rendered testimonials, case-study template):** branch `claude/seo-round-2`, live on production since 4 Dec 2026 (commit 7501888). Verified live. No testimonials are published yet: the slots stay hidden until real quotes arrive.
 
+- **Outbound UTM tags and project links:** live since 5 Dec 2026 (commit 298e9e9). Skyframe XR's own site is https://skyframexr.com (`company.skyframeUrl`).
+
 ## How to continue
 
 ```bash
